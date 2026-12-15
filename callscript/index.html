@@ -110,6 +110,21 @@
   .go-pitch{text-align:center;background:#0f2a1a;border:1px solid var(--go);border-radius:10px;padding:8px;margin:0 0 10px}
   .go-pitch b{display:block;color:var(--go);font-size:15px}
   .go-pitch span{color:var(--dim);font-size:12px}
+  .pane-title{display:none}
+
+  /* ---------- Two screens: foldable / dual-screen open, or any wide screen ----------
+     Left side = intro, right side = objections. No tabs. Each side scrolls on its own. */
+  @media (min-width:700px), (horizontal-viewport-segments:2){
+    body{padding-bottom:0;overflow:hidden}
+    nav, .backfab{display:none !important}
+    .panes{display:grid;grid-template-columns:1fr 1fr;
+      column-gap:max(1px, calc(env(viewport-segment-left 1 0, 0px) - env(viewport-segment-right 0 0, 0px)));
+      background:var(--line);height:calc(100dvh - var(--hh,60px))}
+    .view, .view.on{display:block;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;max-width:none;margin:0;background:var(--bg);padding-bottom:24px}
+    .search{top:0}
+    #v-obj{padding-bottom:24px}
+    .pane-title{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--warn);margin:0 2px 8px}
+  }
 </style>
 
 <header id="hdr">
@@ -126,11 +141,14 @@
   </div>
 </header>
 
+<main class="panes">
 <section class="view on" id="v-script"></section>
 <section class="view" id="v-obj">
+  <div class="pane-title">Objections</div>
   <div class="search"><input id="q" type="search" placeholder="Search objections…" autocomplete="off"><button id="collapse">Close all</button></div>
   <div id="objList"></div>
 </section>
+</main>
 
 <button class="backfab" id="backFab">← Back to intro</button>
 <nav>
@@ -149,7 +167,8 @@ const F = {}; KEYS.forEach(k => F[k] = (store && store.getItem("f_"+k)) || "");
 if(!F.lead) F.lead = "inspector";
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fill = s => s.replace(/\{(\w+)\}/g, (m,k) => F[k]
+const val = k => k === "when" ? LEAD().when : (F[k] || "");
+const fill = s => s.replace(/\{(\w+)\}/g, (m,k) => k === "when" ? val(k) : F[k]
   ? `<span class="tok">${esc(F[k])}</span>` : `<span class="tok empty">[${LABELS[k]||k}]</span>`);
 
 const say  = t => `<p class="say">“${t}”</p>`;
@@ -166,45 +185,45 @@ const silent = `<div class="silent">Stop. Stay silent.</div>`;
    ========================================================= */
 const LEADS = {
   inspector: {
-    name:"Home Inspector", note:"Most common", fields:["inspector"],
+    name:"Home Inspector", note:"Most common", fields:["inspector"], when:"When do you close?",
     opener:
       say(`Hey, is this {name}?`) + wait(`Wait for yes`) +
-      say(`Hey {name}, my name's Drew. I'm calling on behalf of {inspector}. I'm their security contact here at Secure 24, we're an authorized ADT dealer. First off, congrats on the new house!`) +
+      say(`Hey {name}, my name's Drew. I'm calling on behalf of {inspector}. I'm their security contact at Secure 24, an authorized ADT dealer. First off, congrats on the new house!`) +
       wait(`Let them react`) +
-      say(`Reason I'm calling: {inspector} has me reach out to their buyers before move-in. What were your plans for protecting the new place once things slow down?`),
+      say(`Reason I'm calling: {inspector} has me reach out to their clients before move-in. What were your plans for protecting the new place once things slow down?`),
     info:
-      say(`From {inspector}. I'm their security contact, so after the inspection they have me reach out to their buyers before move-in. Was protecting the home going to be a priority once things slow down?`)
+      say(`From {inspector}. I'm their security contact, so after every inspection they have me reach out to their clients before move-in. Was protecting the home going to be a priority once things slow down?`)
   },
   markspain: {
-    name:"Mark Spain", note:"Real estate", fields:[],
+    name:"Mark Spain", note:"Real estate", fields:[], when:"When's the move?",
     opener:
       say(`Hey, is this {name}?`) + wait(`Wait for yes`) +
-      say(`Hey {name}, my name's Drew. I'm reaching out on behalf of Mark Spain Real Estate. I'm their security contact here at Secure 24, we're an authorized ADT dealer. First off, congrats on the move!`) +
+      say(`Hey {name}, my name's Drew. I'm reaching out on behalf of Mark Spain Real Estate. I'm their security contact at Secure 24, an authorized ADT dealer. First off, congrats on the move!`) +
       wait(`Let them react`) +
       say(`Reason I'm calling: I help Mark Spain's clients get the new house protected. What were your plans for home security at the new place?`),
     info:
       say(`From Mark Spain Real Estate. I'm their security contact, so I reach out to their clients who are moving. Was protecting the new place going to be a priority once things slow down?`)
   },
   relocation: {
-    name:"Relocation", note:"Listed their home", fields:["address"],
+    name:"Relocation", note:"Listed their home", fields:["address"], when:"When's the move?",
     opener:
       say(`Hey, is this {name}?`) + wait(`Wait for yes`) +
       say(`Hey {name}, my name's Drew. I'm reaching out about the home on {address}?`) + wait(`Wait for yes`) +
-      say(`Perfect. I'm a relocation specialist here at Secure 24, we're an authorized ADT dealer. I saw you recently listed the property. Congrats on the move! Where are you guys headed?`) +
+      say(`Perfect. I'm a relocation specialist at Secure 24, an authorized ADT dealer. I saw you recently listed the property. Congrats on the move! Where are you guys headed?`) +
       wait(`Let them talk`) +
-      say(`Love it. Reason I'm calling: I help people get the new place protected before they move in. What were your plans for security once things slow down?`),
+      say(`Love it. Reason I'm calling: I help people get the new place protected before they move in. What were your plans for security at the new place once things slow down?`),
     info:
       say(`I saw the home on {address} was recently listed, and it was previously covered by ADT. I'm a relocation specialist, so I reach out to make sure you're covered at the next place. Was that going to be a priority once things slow down?`)
   },
   spectora: {
-    name:"Spectora", note:"Never say “Spectora”", fields:[],
+    name:"Spectora", note:"Never say “Spectora”", fields:[], when:"When do you close?",
     opener:
       say(`Hey, is this {name}?`) + wait(`Wait for yes`) +
-      say(`Hey {name}, my name's Drew. I'm a security contact here at Secure 24, we're an authorized ADT dealer. I saw you recently got the new house inspected. Congrats! How'd the inspection go?`) +
+      say(`Hey {name}, my name's Drew. I'm a security contact at Secure 24, an authorized ADT dealer. I saw you recently got the new house inspected. Congrats! How'd the inspection go?`) +
       wait(`Let them talk`) +
       say(`Good to hear. Reason I'm calling: I help new buyers get the house protected before move-in. What were your plans for home security at the new place?`),
     info:
-      say(`We work with the home inspection side. When a house gets inspected, we get notified so we can reach out to the buyer before move-in. Was protecting the home going to be a priority once things slow down?`) +
+      say(`We work with home inspection companies in the area. When a house gets inspected, we're notified so we can reach out to the buyer before move-in. Was protecting the home going to be a priority once things slow down?`) +
       tip(`<b>Never mention Spectora.</b> The customer doesn't know who they are.`)
   }
 };
@@ -216,8 +235,8 @@ const LEAD = () => LEADS[F.lead] || LEADS.inspector;
    ========================================================= */
 const OBJ = () => [
  ["notint", "Not interested", "no thanks not interested",
-   say(`Totally fair. Are you just waiting until you close on the home?`) + wait(`Let them answer`) +
-   ifs(`If "yeah, waiting"`, `Makes sense. That's actually why I'm calling now. The equipment is covered, well over a thousand dollars of it, so I'd love to at least put it on the table for you. Do you have a few minutes?`) +
+   say(`Totally fair. Are you just waiting until you're in the new place?`) + wait(`Let them answer`) +
+   ifs(`If "yeah, waiting"`, `Makes sense. That's actually why I'm calling now, so it's set up before you move in. The equipment is covered, well over a thousand dollars of it. I'd love to at least put it on the table for you. Do you have a few minutes?`) +
    ifs(`If a second no`, `Got it. So you're not planning on doing anything at all to protect the home?`, true) + silent +
    ifs(`If hard no`, `No worries at all. Congrats on the new house, {name}.`, true)],
 
@@ -241,14 +260,14 @@ const OBJ = () => [
 
  ["adt", "We already have ADT", "already have adt transfer",
    say(`Perfect, then you already know how it works. Is it already installed and activated at the new house?`) +
-   ifs(`If not yet`, `Good news: ADT is transferable for free. I can get it moved over so you don't have a gap. When do you close?`)],
+   ifs(`If not yet`, `Good news: ADT is transferable for free. I can get it moved over so you don't have a gap. {when}`)],
 
  ["price", "How much is it?", "how much price cost monthly",
-   say(`I'm happy to walk you through exactly what's lined up for you. It depends on what you want covered, so right now I'd just be guessing. When do you close?`) +
+   say(`I'm happy to walk you through exactly what's lined up for you. It depends on what you want covered, so right now I'd just be guessing. {when}`) +
    tip(`Don't give a number yet. Price without value always sounds expensive. Get back to questions.`)],
 
  ["notyet", "We haven't closed / haven't moved in yet", "not closed yet haven't moved in yet already closed",
-   say(`Perfect, that's exactly why I call in advance. When do you close?`) +
+   say(`Perfect, that's exactly why I call in advance. {when}`) +
    ifs(`If they already closed`, `Congrats! When do you move in? Let's get you covered before your first night there.`)],
 
  ["spouse", "I need to talk to my spouse", "spouse wife husband partner talk",
@@ -261,7 +280,7 @@ const OBJ = () => [
    say(`Totally fair. Can I ask, was there something I didn't explain well?`) + wait(`Let them answer`) +
    say(`Usually when someone wants to think about it, it's one of three things: the price, the timing, or whether they really need it. Which one is it for you?`) +
    ifs(`The price`, `Is it the monthly, or the activation? Because the equipment itself is covered.`) +
-   ifs(`The timing`, `Makes sense, you've got a lot going on. That's exactly why we set it up for right after you close, so it's one less thing.`) +
+   ifs(`The timing`, `Makes sense, you've got a lot going on. That's exactly why we get it set up before you move in, so it's one less thing on your list.`) +
    ifs(`The need`, `Fair. Let me ask you: if someone tried the back door your first week in, would you want to find out from your phone, or when you get home?`)],
 
  ["cameras", "We already have cameras", "cameras camera doorbell",
@@ -270,13 +289,13 @@ const OBJ = () => [
 
  ["diy", "Ring / SimpliSafe / Vivint / ADT Blue", "ring simplisafe vivint blue diy wifi nest competitor",
    say(`Totally get it. Quick question: if your WiFi goes down, or your phone's off, who's watching the house?`) + wait(`Let them answer`) +
-   ifs(`Ring`, `Ring is self-monitored on WiFi. You buy all the equipment, no equipment warranty, one monitoring station. We're cellular, 12 stations, 21-second average response, and the equipment is covered with a lifetime warranty.`) +
+   ifs(`Ring`, `Ring is self-monitored on WiFi. You buy all the equipment, no equipment warranty, one monitoring station. Ours is cellular, with 12 monitoring stations and a 21-second average response time, and the equipment is covered with a lifetime warranty.`) +
    ifs(`SimpliSafe`, `SimpliSafe runs on WiFi, you buy all the equipment, no equipment warranty, and the monitoring is third-party. They only guarantee a response if there's video evidence. Ours is cellular, professionally installed, lifetime warranty, and the equipment's covered.`) +
    ifs(`Vivint`, `Vivint is a 60-month contract that auto-renews, you buy or finance the equipment, and the warranty is 90 days. Ours is 36 months, no auto-renew, lifetime warranty, and the equipment's covered.`) +
    ifs(`ADT Blue`, `Blue is ADT's WiFi system, built for renters. You buy the equipment and the warranty is limited. For a home you own, this is the full professionally installed system, and the equipment's covered.`)],
 
  ["equip", "The house already has equipment", "house has equipment existing system panel already installed",
-   say(`Even better, that saves you money. We'll send a technician out to run a diagnostics test, reuse what we can, and if not, get you set up with brand-new equipment. When do you close?`)],
+   say(`Even better, that saves you money. We'll send a technician out to run a diagnostics test, reuse what we can, and if not, get you set up with brand-new equipment. {when}`)],
 
  ["nothome", "I'm not the homeowner", "not homeowner owner renting rent lease landlord",
    say(`No problem! Are you going to be on the lease as a renter, or are you helping the homeowner out?`) +
@@ -290,7 +309,7 @@ const OBJ = () => [
  ["guns", "We have guns / dogs", "gun guns dog dogs protect myself",
    say(`Love that you've already thought about protection. Any plans for when you're not there?`) + wait(`Let them answer`) +
    ifs(`Dogs`, `We'd rather protect the dog than have the dog protect the house.`) +
-   ifs(`Guns`, `Right. When you're away, the house is completely unprotected. That's the part we cover, 24/7, even when you're not home.`)],
+   ifs(`Guns`, `Here's the thing: when you're away, the house is completely unprotected. That's the part we cover, 24/7, even when you're not home.`)],
 
  ["gated", "We're in a nice / gated neighborhood", "gated nice neighborhood hoa community",
    say(`That's awesome. Honestly, nice neighborhoods are a target because they're nice. If someone does get in, is the neighborhood monitoring your house?`) + wait(`Let them answer`) +
@@ -301,7 +320,7 @@ const OBJ = () => [
 
  ["secluded", "We're in a secluded area, we'll be fine", "secluded country rural no neighbors far out",
    say(`I get it. Honestly, that's higher risk, not lower. There are no neighbors to see anything. If someone was at your back door at 2am, who would know?`) + wait(`Let them answer`) +
-   say(`Exactly. That's what we're for.`)],
+   say(`Right, nobody would. That's what we're for.`)],
 
  ["shop", "I want to shop around", "shop around compare other quotes competitors",
    say(`Smart, you should. What are you going to compare: the price, the equipment, or the monitoring?`) + wait(`Let them answer`) +
@@ -370,11 +389,16 @@ function showTab(t){
 }
 function jumpToObjection(id){
   $("q").value = ""; openSet.clear(); openSet.add(id); renderObj();
-  cameFromScript = true; scrollPos.script = window.scrollY;
-  showTab("obj");
+  if(!isDuo()){ cameFromScript = true; scrollPos.script = window.scrollY; showTab("obj"); }
   const el = $("o-"+id);
-  if(el){ el.scrollIntoView({block:"start"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+  if(el && isDuo()){ window.scrollTo(0,0); const pane = $("v-obj");
+    pane.scrollTop = el.offsetTop - pane.offsetTop - document.querySelector(".search").offsetHeight - 6; }
+  else if(el) el.scrollIntoView({block:"start"});
+  if(el){ el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
 }
+const DUO = window.matchMedia("(min-width:700px), (horizontal-viewport-segments:2)");
+const isDuo = () => DUO.matches;
+const objTop = () => { if(isDuo()) $("v-obj").scrollTop = 0; else window.scrollTo(0, 0); };
 function setHeaderHeight(){ document.documentElement.style.setProperty("--hh", $("hdr").offsetHeight + "px"); }
 
 /* ---------- Fields ---------- */
@@ -403,14 +427,15 @@ $("clearBtn").onclick = () => {
 document.addEventListener("click", e => {
   const el = s => e.target.closest(s); let t;
   if(t = el("nav [data-tab]")){ if(t.dataset.tab !== "obj") cameFromScript = false; return showTab(t.dataset.tab); }
-  if(t = el("[data-tab-go]")){ cameFromScript = true; scrollPos.script = window.scrollY; return showTab("obj"); }
+  if(t = el("[data-tab-go]")){ if(isDuo()) return objTop(); cameFromScript = true; scrollPos.script = window.scrollY; return showTab("obj"); }
   if(t = el("[data-lead]")){ setField("lead", t.dataset.lead); return renderAll(); }
   if(t = el("[data-obj]"))  return jumpToObjection(t.dataset.obj);
 });
 $("backFab").onclick = () => { cameFromScript = false; showTab("script"); };
-$("q").addEventListener("input", () => { renderObj(); window.scrollTo(0, 0); });
-$("collapse").onclick = () => { $("q").value = ""; openSet.clear(); renderObj(); window.scrollTo(0,0); };
+$("q").addEventListener("input", () => { renderObj(); objTop(); });
+$("collapse").onclick = () => { $("q").value = ""; openSet.clear(); renderObj(); objTop(); };
 window.addEventListener("resize", setHeaderHeight);
+DUO.addEventListener("change", () => { cameFromScript = false; showTab(tab); });
 
 renderAll();
 </script>
