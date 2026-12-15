@@ -166,64 +166,67 @@ const chips = list => `<div class="chips"><span class="lbl">If they say</span>${
 const STEPS = [
  ["Opener", () =>
    say(`Hey, is this {name}?`) + wait(`Wait for yes`) +
-   say(`Hey {name}, it's Drew with Secure 24. We're an authorized ADT dealer. {inspector} did the inspection on your new place on {street} and asked me to reach out. First off, congrats! How's the move going?`) +
-   tip(`Let them talk. Laugh, react, be a human. Calm and slow beats fast and eager.`) +
-   chips([["info","Who is this?"],["notint","Not interested"],["busy","I'm busy"],["email","Send me an email"],["nothome","Not the homeowner"],["dnc","Take me off your list"]])],
+   say(`Hey {name}, it's Drew with Secure 24. We're an authorized ADT dealer. {inspector} did the inspection on your new place on {street} and asked me to give you a call. First off, congrats! How's the move going?`) +
+   tip(`Let them talk. Laugh, react, be a human. Calm and slow sounds confident. Fast and eager sounds like a salesman.`) +
+   chips([["info","Who is this?"],["notint","Not interested"],["busy","I'm busy"],["email","Send me an email / the quote"],["nothome","Not the homeowner"],["dnc","Take me off your list"]])],
 
- ["Set the agenda", () =>
-   say(`Love it. I'll be quick. I've got three quick questions, then I'll tell you what {inspector} set up for you. Fair?`) +
-   tip(`Getting a "yes" here gives you permission to ask questions, and they relax because they know the call is short.`)],
+ ["Set the frame", () =>
+   say(`Love it. So here's why I'm calling. {inspector} set something up for you for the new house. I'm going to ask you three quick questions to see if it even makes sense for you. If it does, I'll show you what it is. If it doesn't, I'll tell you. Fair?`) +
+   tip(`"To see if it even makes sense for you" means <b>you're</b> qualifying <b>them</b>. People lean in when they feel they might not get something.`)],
 
  ["Question 1 · Closing", () =>
    say(`When do you close?`) + wait(`Type the date at the top`) +
-   say(`Congrats, you're almost there. Any pets moving in with you?`) +
-   tip(`Pets matter: the tech sets the motion sensor so a dog won't set it off.`) +
+   say(`Love it, you're almost there. What are you most excited about with the new place?`) + wait(`Let them talk`) +
+   say(`That's awesome. Any pets moving in with you?`) +
+   tip(`Getting them to talk about the new house puts them in the future, living there. That's the house you're protecting.`) +
    chips([["closed","Already closed / moved in"],["far","Not closing for months"],["equip","House already has a system"]])],
 
  ["Question 2 · Old place", () =>
    say(`Did you have security at your old place?`) +
-   ifs(`If yes`, `Nice, so you already know how it works. Anything you wish it did better?`) +
-   ifs(`If no`, `No worries. I'll keep this super simple for you.`) +
+   ifs(`If yes`, `Nice. How'd you like it? Anything you'd want done better this time?`) +
+   ifs(`If no`, `Any reason? Or just one of those things you never got around to?`) +
+   tip(`Whatever they didn't like about the old system, or why they never got one, is what you fix in the offer.`) +
    chips([["adt","Already have ADT"],["other","Have another company"],["cameras","Have cameras"],["diy","Ring / SimpliSafe"]])],
 
  ["Question 3 · What matters", () =>
-   say(`Last one. Is there anything you've seen, around the area or just in general, that you'd want the new house to have covered? Cameras, a smart lock, anything like that?`) +
-   wait(`Listen. Then say it back to them`) +
-   say(`Got it. So [what they said] is the big one. That makes total sense.`) +
-   tip(`<b>Remember their answer.</b> It picks the plan for you in step 7. Their words sell better than yours.`) +
+   say(`Last one. If you could set the new house up exactly how you want it, what would you want covered? Cameras, locking the door from your phone, knowing when someone's at the door, anything like that?`) +
+   wait(`Listen. Then say it back`) +
+   say(`So what I'm hearing is [what they said] matters most. Did I get that right?`) +
+   tip(`<b>Remember their answer.</b> It picks the plan for you in step 7. When they hear their own words back, they trust you.`) +
    chips([["safe","It's a safe area"],["gated","Gated / nice neighborhood"],["guns","I have guns / dogs"],["secluded","We're out in the country"]])],
 
  ["The offer", () =>
-   say(`Okay, here's the good news. Because you came through {inspector}, we cover your base system, and you get a voucher towards any extras you want.`) +
-   say(`Your base system is sensors on every outside door, a motion sensor inside, a touchscreen panel with a 2-day battery backup, and the app, so you can arm and disarm from anywhere. Plus the ADT yard sign and window stickers, which honestly do half the work.`) +
-   say(`On install day, the tech walks the house with you and helps you use the voucher on extras. Sound fair?`) +
-   tip(`Ask "Sound fair?" and <b>stop talking</b>.`) +
-   chips([["price","How much is it?"],["cameras","Already have cameras"]])],
+   say(`Okay, so here's the good news. Because you came through {inspector}, your base system is covered, and on top of that you get a voucher towards any extras you want.`) +
+   say(`Base system is sensors on every outside door, a motion sensor inside, a touchscreen panel with a 2-day battery backup, and the app, so you can arm and disarm from anywhere. Plus the ADT sign and window stickers, which honestly stop most people before they even try.`) +
+   say(`And on install day, the tech walks the house with you and puts your voucher towards [what they said in Q3]. So day one, the house is covered. Sound fair?`) +
+   tip(`Ask "Sound fair?" and <b>stop talking</b>. Whoever talks first loses.`) +
+   chips([["price","How much is it?"],["email","Send me the quote"],["cameras","Already have cameras"]])],
 
  ["Pick the plan", () =>
-   say(`So the only thing you're choosing is your plan. There's three.`) +
+   say(`So the only thing you're picking is your monitoring plan. There's three.`) +
    `<div class="plans">${Object.entries(PLANS).map(([k,p]) =>
      `<button class="plan ${F.pkg===k?"on":""}" data-pkg="${k}"><span><b>${p.plan}</b><small>${p.what}</small></span><em>${p.price}</em></button>`).join("")}</div>` +
-   say(`All three are locked in for 36 months, so your rate won't go up on you.`) +
-   say(`You mentioned [their Q3 answer], so I'd go with [plan]. Does that sound right?`) +
-   ifs(`If "Which do you recommend?"`, `Most new buyers go Smart if they want a lock or thermostat, and Complete if they want cameras. Secure is just the sensors. Which sounds more like you?`) +
-   tip(`<b>Tap the plan they pick</b>; the next step fills in their numbers. You recommend, they confirm. Don't make them choose from a menu cold.`)],
+   say(`All three are locked in for 36 months, so your rate doesn't go up on you.`) +
+   say(`Honestly, based on what you told me, [their Q3 answer], I'd go with [plan]. That's what I'd put on my own house. Does that sound right?`) +
+   ifs(`If "Which one do you recommend?"`, `If you want a lock or thermostat on your phone, Smart. If you want eyes on the house, Complete. If you just want it protected and monitored, Secure. Which one sounds like you?`) +
+   tip(`<b>Tap the plan they pick</b>; the next step fills in their numbers. Recommend one. Don't read them a menu.`)],
 
  ["Voucher + activation", () =>
-   say(`Perfect. With {plan} at {price} a month, your voucher is {voucher} towards extras. Or if you'd rather, you can take a {rebate} rebate instead. It's one or the other.`) +
+   say(`Perfect. So with {plan}, you're at {price} a month, locked for 36 months. Your voucher is {voucher} towards extras, or if you'd rather have cash back, a {rebate} rebate. It's one or the other.`) +
    say(`The only thing up front is the {act} activation. That's it.`) +
-   tip(`Voucher <b>or</b> rebate, never both. Most people take the voucher.`)],
+   tip(`Voucher <b>or</b> rebate, never both. Most people take the voucher; it's worth more.`) +
+   chips([["expensive","Too expensive"],["shop","I want to shop around"]])],
 
  ["The close", () =>
-   say(`Here's how it works. We do a quick walkthrough, you see everything, and if you like it, we lock in your install for the day after you close on {closing}. If not, no hard feelings.`) +
-   say(`I've got {day}, morning or afternoon. Which works better for you?`) +
-   tip(`Give two choices, then <b>go silent</b>. Let them answer.`) +
-   chips([["spouse","Need to talk to my spouse"],["think","Need to think about it"],["expensive","Too expensive"]])],
+   say(`So here's what I'd do. We do a quick walkthrough, you see everything, and if you love it, we lock in your install for the day after you close on {closing}, so the house is covered the first night you sleep there. If you don't love it, no hard feelings.`) +
+   say(`I've got {day}, morning or afternoon. Which works better?`) +
+   tip(`Two choices, then <b>go silent</b>. Don't fill the silence. Let them pick.`) +
+   chips([["spouse","Need to talk to my spouse"],["think","Need to think about it"],["expensive","Too expensive"],["shop","Want to shop around"],["email","Just email me the quote"]])],
 
  ["Booked", () =>
-   say(`Awesome. Honestly, great call. Most people wait until something happens. You'll have it done before you even move in.`) +
-   say(`So I've got you down for {day} at {street}. I'll text you from this number so you have me saved. If anything changes, just text me.`) +
-   say(`Congrats again on the house, {name}.`) +
+   say(`Love it. Honestly, best decision you'll make for that house this week. Most people wait until something happens. You won't be one of them.`) +
+   say(`So I've got you down for {day} at {street}. I'll text you from this number so you have me saved. Anything changes, just text me.`) +
+   say(`Congrats again on the house, {name}. Enjoy the move.`) +
    tip(`Send the confirmation text <b>before</b> you dial the next lead. Then tap "New call (clear)" at the top.`)]
 ];
 
@@ -232,22 +235,31 @@ const STEPS = [
    ========================================================= */
 const OBJ = [
  ["Opening", "info", "Who is this? / How'd you get my info?", "who number calling how got info where",
-   say(`Totally fair question. {inspector}, they did the inspection on {street}. I work with them, and after an inspection they pass their buyers along so the house can get set up before move-in. When do you close?`) +
-   tip(`Answer fast and calm, then go straight to Question 1.`)],
+   say(`Fair question. It's Drew with Secure 24. {inspector} did your inspection on {street}, and after an inspection they have me reach out to their buyers so the house is set up before move-in. When do you close?`) +
+   tip(`Answer fast, calm, no apology. Then go straight to Question 1.`)],
 
  ["Opening", "notint", "Not interested", "not interested no thanks",
-   say(`Totally fine. Is that because you already have something lined up, or are you just waiting until you close?`) +
-   ifs(`If "waiting till we close"`, `Makes sense. That's actually why I'm calling now, so it's done before you move in and not one more thing after. When do you close?`) +
-   ifs(`If still no`, `Got it. So you're not planning to protect the house at all?`, true) +
+   say(`Totally fair. Can I ask, is that because you already have something set up, or you just don't want to get sold to?`) + wait(`Usually they laugh`) +
+   say(`Ha, honestly, me neither. I'm not here to sell you anything you don't want. Three quick questions. If it doesn't make sense for you, I'll be the one to tell you. Fair?`) +
+   ifs(`If still no`, `Got it. Just so I'm clear, you're not planning on protecting the house at all?`, true) +
    `<div class="silent">Stop. Stay silent.</div>` +
    ifs(`If hard no`, `No worries at all. Congrats on the new house, {name}.`, true)],
 
  ["Opening", "busy", "I'm busy / call me back", "busy call back later bad time driving work",
-   say(`Totally, you're in the middle of a move. I'll make it quick, or I can call you back. Is later today better, around 4 or 5?`) +
-   tip(`Lock a real time and put it in your calendar while they're still on the line.`)],
+   say(`Totally, you're moving, you've got a hundred things going on. Do you have 60 seconds right now, or is later today better, like 4 or 5?`) +
+   ifs(`If later`, `Perfect, 4 or 5?`) +
+   tip(`Get a real time and put it in your calendar while they're still on the line. "Call me sometime" isn't a callback.`)],
 
- ["Opening", "email", "Just send me an email", "email send info text",
-   say(`I can, but honestly it won't make much sense without 30 seconds of context. It's built around your house and what {inspector} set up. Give me 30 seconds now, and if it's not for you, you tell me. Fair?`)],
+ ["Opening", "email", "Send me an email / the quote", "email send quote info text price in writing",
+   say(`Totally, I can do that. Can I be straight with you, though?`) + wait(`They'll say yes`) +
+   say(`This isn't a one-size-fits-all quote. It's a personalized offer built around your house: how many doors you've got, if you have pets, whether you want cameras or a smart lock, and which voucher you get through {inspector}. If I email something right now, I'm guessing. And a guess is either too high or missing stuff, and then it just sits in your inbox.`) +
+   say(`So give me two minutes. Three quick questions, and I'll build your exact numbers with you right now. If it's not for you, you tell me no and I'll leave you alone. Fair?`) +
+   ifs(`If yes`, `Perfect. When do you close?`) +
+   ifs(`If "Just send it"`, `No problem. So I put the right stuff in it, what's the main thing you want to see: the price, the equipment, or how the voucher works?`) +
+   wait(`Let them answer`) +
+   sm(`Got it. And if that looks good to you, is this something you'd want for the house?`) +
+   sm(`Here's what I'll do. I'll send your numbers over right now, and let's grab 5 minutes tomorrow to go over it, so you're not stuck reading fine print in the middle of a move. Morning or afternoon?`) +
+   tip(`You're not refusing. You're offering something better than an email. <b>Never send a quote without a time booked to go over it.</b> An email with no next step is a no.`)],
 
  ["Opening", "nothome", "Not the homeowner", "not homeowner owner renting rent lease landlord",
    say(`No problem. Are you renting there, or helping the owner out? If you're on the lease, I can still set it up for you. If not, who's the best person to talk to?`)],
@@ -257,74 +269,83 @@ const OBJ = [
    tip(`<b>"Take me off" means off.</b> Mark them do-not-call and end the call. No pitch after this. It's the law, and it protects your number.`)],
 
  ["Opening", "talked", "Already talked to ADT", "already talked adt called before someone called",
-   say(`Ah, you probably talked to another dealer. Did they already get you set up at the new house, or just give you a quote?`) +
-   ifs(`If just a quote`, `Got it. Then let me make sure you're getting what {inspector} set up for you. When do you close?`)],
+   say(`Ah, you probably talked to another dealer. Did they actually get you set up at the new house, or just give you a quote?`) +
+   ifs(`If just a quote`, `Got it. Then let's make sure you're getting what {inspector} set up for you, because that's different. When do you close?`)],
 
  ["Already have something", "adt", "Already have ADT", "already have adt",
-   say(`Perfect, then you already know how it works. Is it set up at {street} yet, or is it still at the old place? ADT is transferable for free, so I can get it moved over and there's no gap. When do you close?`)],
+   say(`Perfect, then you already know how good it is. Is it set up at {street} yet, or still at the old place? ADT is transferable for free, so I can move it over and you don't have a gap. When do you close?`)],
 
  ["Already have something", "other", "Already have another company", "already have something another company system brinks",
-   say(`Got it. Is that installed at the new house, or is it at the old place? Most people leave the old one behind, because the new house has totally different doors and windows. Want me to compare it for 30 seconds so you don't end up paying twice?`)],
+   say(`Nice. Is that installed at the new house, or at the old place? Most people end up leaving the old one behind, because the new house has totally different doors and windows. Want me to compare it real quick, so you don't end up paying for two?`)],
 
  ["Already have something", "equip", "House already has a system", "house has equipment existing system panel already installed",
-   say(`Even better. We'll send a tech out to test it, reuse what we can and replace what we can't, so you're not buying a whole new system. When do you close?`)],
+   say(`Even better, that saves you money. We'll send a tech out to test it, reuse what works and replace what doesn't, so you're not buying a whole new system. When do you close?`)],
 
  ["Already have something", "cameras", "Already have cameras", "cameras camera doorbell",
-   say(`That's great, you already took a step. Cameras record it. We send help. Want me to show you what that would look like for the new house?`)],
+   say(`Love that, you already took a step. Quick question: if a camera catches someone breaking in at 2pm while you're at work, what happens next?`) + wait(`Let them answer`) +
+   say(`Right. You get to watch it on your phone. Cameras record the problem. We respond to it. Want me to show you what that would look like for the new house?`)],
 
  ["Already have something", "diy", "Ring / SimpliSafe / Vivint", "ring simplisafe vivint diy wifi nest",
-   say(`Totally get it. Quick difference: ours runs on cellular, not just WiFi, so it still works if the WiFi or power goes down. It's professionally installed and professionally monitored 24/7. With Ring, you buy all the equipment and you're the one watching your phone. That's why {inspector} works with us.`) +
+   say(`Totally get it. Quick question: if your WiFi goes down, or you're on a plane and your phone's off, who's watching the house?`) + wait(`Let them answer`) +
+   say(`Exactly. Ours runs on cellular, not just WiFi, it's professionally installed, and there's a real person monitoring it 24/7. With Ring, you buy all the equipment and you're the monitoring center. That's why {inspector} works with us.`) +
    tip(`Only quote response times, station counts or warranty terms your office has given you in writing.`)],
 
  ["Don't need it", "safe", "It's a safe area", "safe area neighborhood never had break in crime",
-   say(`Love that. Most people we set up are in safe areas. It's not really about the neighborhood, it's about the house being covered when you're not there. Plus you get fire and carbon monoxide monitoring too.`)],
+   say(`Love that. Honestly, that's most of the people I set up. Everybody's area is safe until it isn't. It's not really about the neighborhood, it's about the house being covered when you're not there. And you get fire and carbon monoxide monitoring too, which has nothing to do with the neighborhood.`)],
 
  ["Don't need it", "gated", "Gated / nice neighborhood", "gated nice neighborhood hoa community",
-   say(`That's awesome. Honestly, nice neighborhoods are a target because they're nice. If someone does get in, does the gate call the police? We do. Plus fire and carbon monoxide too.`)],
+   say(`That's awesome. Can I be honest? Nice neighborhoods are a target because they're nice. If someone does get in, does the gate call the police? We do. Plus fire and carbon monoxide too.`)],
 
  ["Don't need it", "guns", "I have guns / dogs", "gun guns dog dogs protect myself",
-   say(`Love that you've already thought about protection. But if you're not home, the gun doesn't help. And we'd rather protect the dog than have the dog protect the house. What's the plan for when you're not there?`)],
+   say(`Love that you've already thought about protection. Let me ask you, when you're at work or out of town, who's protecting the house?`) + wait(`Let them answer`) +
+   say(`Right. The gun only works if you're home, and we'd rather protect the dog than have the dog protect the house. That's the part we cover.`)],
 
  ["Don't need it", "secluded", "We're out in the country", "secluded country rural no neighbors far out",
-   say(`I get it. Those are actually higher risk, because there's no neighbor to see anything. That's exactly why you want it covered before you move in, not after.`)],
+   say(`I get it. Honestly, that's higher risk, not lower. There's no neighbor to see anything, and help is further away. That's exactly why you want it covered before you move in, not after.`)],
 
  ["Don't need it", "closed", "Already closed / moved in", "already closed moved in living there",
    say(`Congrats! Then let's get you covered now, since you're already sleeping there. Did the house come with any equipment, or is it a blank slate?`)],
 
  ["Don't need it", "far", "Not closing for months", "closing far out months later not yet",
-   say(`Perfect, that's actually the best time. We lock everything in now, and install is the day after you close, so it's ready day one. When's the closing?`)],
+   say(`Perfect, that's actually the best time. We lock everything in now, and install is the day after you close, so it's ready the first night. When's the closing?`)],
 
  ["Price & closing", "price", "How much is it?", "how much price cost monthly",
-   ifs(`Before the offer`, `Happy to. It depends on what you want covered, so let me ask you two quick things and I'll give you exact numbers. When do you close?`) +
-   ifs(`After the offer`, `Most people land between $55.99 and $69.99 a month, locked for 36 months. Let me show you which one fits you.`) +
+   ifs(`Before the offer`, `Great question, and I'll give you exact numbers. It depends on what you want covered, so right now I'd just be guessing. Two quick questions and I'll tell you to the penny. When do you close?`) +
+   ifs(`After the offer`, `Most people land between $55.99 and $69.99 a month, locked in for 36 months. Based on what you told me, here's the one I'd pick.`) +
    tip(`Before the offer, go back to the questions. After the offer, give it straight and go to "Pick the plan."`)],
 
  ["Price & closing", "expensive", "Too expensive", "too expensive afford money budget cheaper",
    say(`Totally fair. Too expensive compared to what?`) + wait(`Let them answer`) +
-   say(`Is it the monthly or the activation?`) +
-   ifs(`If the monthly`, `Then let's go with Secure. It's $55.99 and you still get the full base system and 24/7 monitoring.`) +
-   ifs(`If the activation`, `Got it. Keep in mind the voucher covers your extras, so the activation is the only thing up front. Does that change it?`)],
+   say(`Let me ask you this: if money weren't a thing, is this something you'd want for the house?`) +
+   ifs(`If yes`, `Okay, so we just need to make the numbers work. Is it the monthly or the activation?`) +
+   ifs(`If the monthly`, `Then let's go Secure. It's $55.99, and you still get the full base system and 24/7 monitoring. That's less than $2 a day to protect the biggest thing you own.`) +
+   ifs(`If the activation`, `Got it. Keep in mind the voucher covers your extras, so the activation is the only thing you pay up front. Does that change it?`)],
+
+ ["Price & closing", "shop", "I want to shop around / get other quotes", "shop around compare other quotes competitors",
+   say(`Smart, you should. What are you going to compare: the price, the equipment, or the monitoring?`) + wait(`Let them answer`) +
+   say(`Here's what I'd do. Let's get the walkthrough on the calendar so your spot and your voucher from {inspector} are held. Compare all you want in the meantime. If someone beats it, just tell me and we cancel, no hard feelings. Fair?`)],
 
  ["Price & closing", "spouse", "Need to talk to my spouse", "spouse wife husband partner talk",
-   say(`Makes sense. Do you two usually decide on stuff like this together?`) +
-   say(`If {spouse} were on the phone right now, what do you think they'd say?`) +
-   ifs(`If "they'd be good with it"`, `So if {spouse} is good with it, you're good with it? Then let's just get them on for two minutes so you don't have to re-explain it. Are they around?`) +
-   ifs(`If not around`, `No problem. When are you both home? I'll call you both then.`)],
+   say(`Love that you two decide together. Let me ask, if {spouse} were here right now, what do you think they'd say?`) + wait(`Let them answer`) +
+   say(`And what questions do you think they'd have?`) +
+   ifs(`If "they'd be good with it"`, `So if {spouse} is good with it, you're good with it? Then let's just grab them for two minutes so you don't have to play telephone. Are they around?`) +
+   ifs(`If not around`, `No problem. When are you both home? I'll call you together so nobody has to re-explain anything.`)],
 
  ["Price & closing", "think", "Need to think about it", "think about it think over not sure",
-   say(`Totally fair. Usually when someone says that, it's one of three things: the price, the timing, or whether you really need it. Which one is it for you?`) +
-   ifs(`If the price`, `Is it the monthly or the activation? Because with the voucher, the extras are covered.`) +
-   ifs(`If the timing`, `Makes sense, you've got a lot going on. That's why we do it before move-in, so it's one less thing after. The walkthrough doesn't lock you into anything. Want me to hold the voucher until {day}?`) +
-   ifs(`If the need`, `Fair question. If someone tried the back door your first week in, would you want to find out from your phone, or when you get home?`)]
+   say(`Totally fair. Can I ask, was there something I didn't explain well?`) + wait(`Let them answer`) +
+   say(`Usually when someone says they want to think about it, it's one of three things: the price, the timing, or whether they really need it. Which one is it for you?`) +
+   ifs(`If the price`, `Is it the monthly or the activation? Because with the voucher, your extras are covered.`) +
+   ifs(`If the timing`, `Makes sense, you've got a lot going on. That's exactly why we do it before move-in, so it's one less thing after. The walkthrough doesn't lock you into anything. {day}, morning or afternoon?`) +
+   ifs(`If the need`, `Fair. Let me ask you, if someone tried the back door your first week in, would you want to find out from your phone, or when you get home?`)]
 ];
 
 /* =========================================================
    VOICEMAIL / TEXT
    ========================================================= */
 const VM = [
-  ["Voicemail 1 (first no-answer)", `Hey {name}, it's Drew with Secure 24, the ADT dealer. {inspector} did the inspection on your new place on {street} and asked me to reach out. They set aside a voucher for you for the new house, and I want to make sure you get it before you move in. I'll try you again soon.`],
-  ["Text (right after Voicemail 1)", `Hey {name}, Drew with Secure 24 (ADT). {inspector} asked me to reach out about your new place on {street}. They set aside a voucher for you. Want me to hold it for you?`],
-  ["Voicemail 2 (last attempt)", `Hey {name}, Drew again with Secure 24. I'm closing out your file from {inspector}, and wanted to see if you want me to keep that voucher held for you. Give me a call or text back at this number.`]
+  ["Voicemail 1 (first no-answer)", `Hey {name}, it's Drew with Secure 24, the ADT dealer. {inspector} did the inspection on your new place on {street} and asked me to reach out. They set something up for you for the new house, and I want to make sure you get it before you move in. Give me a call back at this number. Talk soon.`],
+  ["Text (right after Voicemail 1)", `Hey {name}, it's Drew with Secure 24 (ADT). {inspector} asked me to reach out about your new place on {street}. They set aside a voucher for you. Want me to hold it for you?`],
+  ["Voicemail 2 (last attempt)", `Hey {name}, Drew again with Secure 24. I'm closing out your file from {inspector}, and before I do, I wanted to see if you want me to keep that voucher held for you. Call or text me back at this number.`]
 ];
 
 /* =========================================================
