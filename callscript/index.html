@@ -15,18 +15,16 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--text);
     font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   button{font:inherit;color:inherit;border:0;cursor:pointer}
 
-  /* Top bar */
-  header{position:sticky;top:0;z-index:5;background:rgba(11,13,16,.94);
-    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
-    padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
-  .bar{display:flex;gap:8px;align-items:center}
-  .who{flex:1;min-width:0;background:var(--card);border-radius:12px;padding:8px 12px;text-align:left}
+  /* ---------- Top bar ---------- */
+  header{position:sticky;top:0;z-index:5;background:rgba(11,13,16,.96);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 12px 0}
+  .who{width:100%;background:var(--card);border-radius:12px;padding:8px 12px;text-align:left;display:flex;align-items:center;gap:10px}
+  .who div{flex:1;min-width:0}
   .who b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .who small{color:var(--dim);font-size:12px}
-  .pill{background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+  .who small{display:block;color:var(--dim);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .who span{color:var(--accent);font-size:14px;font-weight:600}
   .fields{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
   .fields.open{display:grid}
   .fields label{font-size:12px;color:var(--dim);display:flex;flex-direction:column;gap:4px}
@@ -35,401 +33,391 @@
   .fields .full{grid-column:1/-1}
   .fields .row{grid-column:1/-1;display:flex;gap:8px}
   .fields .row button{flex:1;padding:12px;border-radius:10px;background:var(--card2);font-weight:600}
+  .fields .row .done{background:var(--accent);color:#fff}
 
-  /* Screen */
-  main{padding:14px 12px}
-  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--dim);margin:2px 2px 8px}
-  .tag.obj{color:var(--warn)}
-  .card{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line)}
-  .lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
-  .say{font-size:22px;line-height:1.38;font-weight:600}
-  .say p{margin:0 0 12px}.say p:last-child{margin:0}
-  .talk{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:18px;color:#d6dbe3}
-  .talk .lbl{color:var(--go)}
-  .note{margin-top:12px;font-size:14px;color:var(--dim);background:var(--card2);border-radius:12px;padding:10px 12px}
-  .note b{color:var(--warn)}
-  .tok{color:var(--tok)}
-  .tok.empty{opacity:.7}
-  .silent{font-size:28px;font-weight:800;color:var(--warn);text-align:center;padding:10px 0}
+  .tabs{display:grid;grid-template-columns:1fr 1fr .8fr;margin-top:8px}
+  .tabs button{background:none;padding:12px 4px;font-weight:700;font-size:16px;color:var(--dim);border-bottom:3px solid transparent}
+  .tabs button.on{color:var(--text);border-color:var(--accent)}
+  .tabs button[data-tab=obj].on{border-color:var(--warn)}
 
-  .btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-  .btn{width:100%;min-height:58px;border-radius:14px;padding:14px 16px;text-align:left;font-size:18px;font-weight:700;
-    background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;gap:10px}
-  .btn:active{transform:scale(.985);filter:brightness(1.15)}
-  .btn .arrow{margin-left:auto;color:var(--dim);font-weight:400}
-  .btn.go{background:var(--go);border-color:var(--go);color:#04210f}
-  .btn.go .arrow{color:#04210f}
-  .btn.obj{border-color:#5a4416;color:#fcd68a}
-  .btn.stop{border-color:#5b2323;color:#fca5a5}
-  .btn.back{background:var(--accent);border-color:var(--accent);color:#fff;justify-content:center}
-  .btn.back .arrow{display:none}
-  .btn.copy{justify-content:center;font-size:16px}
+  /* ---------- Content ---------- */
+  .view{display:none;padding:14px 12px calc(40px + env(safe-area-inset-bottom))}
+  .view.on{display:block}
+  #v-obj{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 
-  /* Bottom nav */
-  nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;
-    padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(11,13,16,.96);border-top:1px solid var(--line)}
-  nav button{min-height:54px;border-radius:14px;background:var(--card);font-weight:700;font-size:16px}
-  nav .objbtn{background:var(--warn);color:#2a1a00}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px;margin-bottom:14px;scroll-margin-top:150px}
+  .step h3{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:flex;gap:8px;align-items:center}
+  .step h3 i{font-style:normal;background:var(--accent);color:#fff;border-radius:999px;min-width:24px;height:24px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:0}
+  .say{font-size:21px;line-height:1.4;font-weight:600;margin:0 0 12px}
+  .say:last-child{margin-bottom:0}
+  .say.sm{font-size:19px}
+  .wait{font-size:14px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin:-2px 0 12px}
+  .wait::before{content:"⏸ "}
+  .branch{border-left:3px solid var(--go);padding:2px 0 2px 12px;margin:0 0 12px}
+  .branch .bl{font-size:13px;font-weight:700;color:var(--go);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+  .branch.no{border-color:var(--stop)} .branch.no .bl{color:#fca5a5}
+  .branch .say{margin-bottom:0}
+  .tip{font-size:14px;color:var(--dim);background:var(--card2);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+  .tip:last-child{margin-bottom:0}
+  .tip b{color:var(--warn)}
+  .silent{font-size:24px;font-weight:800;color:var(--warn);margin:0 0 12px}
+  .tok{color:var(--tok)} .tok.empty{opacity:.65}
 
-  /* Objection drawer */
-  .sheet{position:fixed;inset:0;z-index:10;display:none;background:rgba(0,0,0,.6)}
-  .sheet.open{display:block}
-  .panel{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);
-    border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:14px 12px calc(16px + env(safe-area-inset-bottom))}
-  .panel h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:14px 4px 8px}
-  .panel h2:first-of-type{margin-top:4px}
-  .panel .head{display:flex;align-items:center;justify-content:space-between}
-  .panel .x{background:var(--card);border-radius:12px;padding:10px 14px;font-weight:700}
-  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-  .grid .btn{min-height:64px;font-size:15px;padding:10px 12px;line-height:1.2}
-  .grid .btn .arrow{display:none}
+  .plans{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+  .plan{display:flex;align-items:center;gap:10px;background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;width:100%}
+  .plan b{font-size:19px}
+  .plan small{display:block;color:var(--dim);font-size:14px}
+  .plan em{margin-left:auto;font-style:normal;font-weight:800;font-size:19px}
+  .plan.on{border-color:var(--go);background:#0f2a1a}
 
-  table.price{width:100%;border-collapse:collapse;font-size:16px;margin-top:4px}
-  table.price th,table.price td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
-  table.price th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-  .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--go);color:#04210f;
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .chips .lbl{width:100%;font-size:12px;color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .chip{background:#2a1f0a;border:1px solid #5a4416;color:#fcd68a;border-radius:999px;padding:9px 13px;font-size:15px;font-weight:600}
+
+  /* ---------- Objections ---------- */
+  .search{position:sticky;top:var(--hh,118px);z-index:3;background:var(--bg);padding:2px 0 10px}
+  .search input{width:100%;font:inherit;font-size:17px;color:var(--text);background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:13px 14px}
+  .cat{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--warn);margin:18px 4px 8px}
+  .cat:first-of-type{margin-top:4px}
+  .obj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;margin-bottom:10px;scroll-margin-top:190px}
+  .obj h4{margin:0 0 10px;font-size:18px;color:#fcd68a}
+  .obj.flash{animation:flash 1.6s ease}
+  @keyframes flash{0%,40%{border-color:var(--warn);box-shadow:0 0 0 3px rgba(245,158,11,.35)}100%{border-color:var(--line);box-shadow:none}}
+  .empty{color:var(--dim);text-align:center;padding:30px 0}
+  .backfab{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:none;
+    min-height:54px;border-radius:14px;background:var(--accent);color:#fff;font-weight:800;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  .backfab.on{display:block}
+
+  /* ---------- VM / Text ---------- */
+  .copy{width:100%;min-height:52px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-weight:700;margin-top:4px}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--go);color:#04210f;
     font-weight:700;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .2s;z-index:20;pointer-events:none}
   .toast.show{opacity:1}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="bar">
-    <button class="who" id="whoBtn" aria-expanded="false">
-      <b id="whoName">Tap to fill in names</b>
-      <small id="whoSub">Prospect · Inspector · Street</small>
-    </button>
-    <button class="pill" id="vmBtn">VM / Text</button>
-  </div>
+<header id="hdr">
+  <button class="who" id="whoBtn">
+    <div><b id="whoName">Tap to fill in names</b><small id="whoSub">Prospect · Inspector · Street · Closing</small></div>
+    <span id="whoEdit">Edit</span>
+  </button>
   <div class="fields" id="fields">
     <label>Prospect name<input data-f="name" autocomplete="off" autocapitalize="words"></label>
     <label>Spouse name<input data-f="spouse" autocomplete="off" autocapitalize="words"></label>
     <label>Inspector name<input data-f="inspector" autocomplete="off" autocapitalize="words"></label>
     <label>Closing date<input data-f="closing" autocomplete="off"></label>
     <label class="full">New address / street<input data-f="street" autocomplete="off" autocapitalize="words"></label>
-    <label class="full">Walkthrough day (for the close)<input data-f="day" autocomplete="off" placeholder="e.g. Thursday"></label>
-    <div class="row">
-      <button id="clearBtn">Clear all</button>
-      <button id="doneBtn" style="background:var(--accent);color:#fff">Done</button>
-    </div>
+    <label class="full">Walkthrough day<input data-f="day" autocomplete="off" placeholder="e.g. Thursday"></label>
+    <div class="row"><button id="clearBtn">New call (clear)</button><button class="done" id="doneBtn">Done</button></div>
+  </div>
+  <div class="tabs">
+    <button data-tab="script" class="on">Script</button>
+    <button data-tab="obj">Objections</button>
+    <button data-tab="vm">VM / Text</button>
   </div>
 </header>
 
-<main id="main"></main>
+<section class="view on" id="v-script"></section>
+<section class="view" id="v-obj">
+  <div class="search"><input id="q" type="search" placeholder="Search: spouse, price, ring…" autocomplete="off"></div>
+  <div id="objList"></div>
+</section>
+<section class="view" id="v-vm"></section>
 
-<nav>
-  <button id="backBtn">← Back</button>
-  <button id="objBtn" class="objbtn">Objections</button>
-  <button id="restartBtn">Restart</button>
-</nav>
-
-<div class="sheet" id="sheet">
-  <div class="panel" id="panel"></div>
-</div>
+<button class="backfab" id="backFab">← Back to script</button>
 <div class="toast" id="toast">Copied</div>
 
 <script>
-/* ---------- Fields ---------- */
-const FIELDS = {name:"Name", inspector:"Inspector", street:"Street", closing:"Closing", spouse:"Spouse", day:"Day"};
+/* =========================================================
+   Placeholders: {name} {spouse} {inspector} {closing} {street} {day}
+   plus {plan} {price} {voucher} {rebate} {act} from the plan you tap.
+   ========================================================= */
+const LABELS = {name:"Name",spouse:"Spouse",inspector:"Inspector",closing:"Closing date",street:"Street",day:"Day",
+  plan:"Plan",price:"Price",voucher:"Voucher",rebate:"Rebate",act:"Activation"};
+const PLANS = {
+  secure:  {plan:"Secure",   price:"$55.99", voucher:"$250",   rebate:"$100", act:"$99",  what:"Sensors + 24/7 monitoring"},
+  smart:   {plan:"Smart",    price:"$63.99", voucher:"$500",   rebate:"$100", act:"$99",  what:"Adds a smart lock or thermostat"},
+  complete:{plan:"Complete", price:"$69.99", voucher:"$1,000", rebate:"$200", act:"$199", what:"Adds cameras"}
+};
 const store = (() => { try { return window.sessionStorage; } catch(e){ return null; } })();
 const F = {};
-Object.keys(FIELDS).forEach(k => F[k] = (store && store.getItem("f_"+k)) || "");
+["name","spouse","inspector","closing","street","day","pkg"].forEach(k => F[k] = (store && store.getItem("f_"+k)) || "");
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-// {name} -> highlighted value, or [Name] placeholder if empty
-const fill = s => s.replace(/\{(\w+)\}/g, (m,k) => F[k]
-  ? `<span class="tok">${esc(F[k])}</span>`
-  : `<span class="tok empty">[${FIELDS[k]||k}]</span>`);
-const plain = s => s.replace(/\{(\w+)\}/g, (m,k) => F[k] || `[${FIELDS[k]||k}]`).replace(/<[^>]+>/g,"");
+const val = k => (PLANS[F.pkg] && PLANS[F.pkg][k]) || F[k] || "";
+const fill = s => s.replace(/\{(\w+)\}/g, (m,k) => val(k)
+  ? `<span class="tok">${esc(val(k))}</span>` : `<span class="tok empty">[${LABELS[k]||k}]</span>`);
+const plain = s => s.replace(/\{(\w+)\}/g, (m,k) => val(k) || `[${LABELS[k]||k}]`).replace(/<[^>]+>/g,"");
 
-/* ---------- Script ----------
-   say:  what you read out loud (main line)
-   talk: optional follow-up / bridge after they answer
-   note: coaching for you only (not read out loud)
-   btns: [label, target, style]   style: go | obj | stop
-   Objection screens (obj:true) get an automatic "Back to where I was" button. */
-const S = {
+/* little writing helpers */
+const say  = t => `<p class="say">“${t}”</p>`;
+const sm   = t => `<p class="say sm">“${t}”</p>`;
+const wait = t => `<div class="wait">${t}</div>`;
+const tip  = t => `<div class="tip">${t}</div>`;
+const ifs  = (label, t, no) => `<div class="branch ${no?"no":""}"><div class="bl">${label}</div>${sm(t)}</div>`;
+const chips = list => `<div class="chips"><span class="lbl">If they say</span>${list.map(([id,l]) => `<button class="chip" data-obj="${id}">${l}</button>`).join("")}</div>`;
 
-  opener:{tag:"1 · Opener",
-    say:`<p>"Hey, is this {name}?"</p><p>"Hey {name}, Drew with Secure 24, ADT dealer on a recorded line. Your inspector {inspector} had me reach out after your inspection on {street}. How's the move going?"</p>`,
-    note:`Smile. Slow down. You're the expert doing them a favor, not asking for one.`,
-    btns:[["They engage","qq1","go"],["Who is this / how'd you get my info?","o_info","obj"],["I'm busy","o_busy_pick","obj"],["Not interested","o_notint","obj"],["Not the homeowner","o_nothome","obj"]]},
+/* =========================================================
+   THE SCRIPT  (top to bottom)
+   ========================================================= */
+const STEPS = [
+ ["Opener", () =>
+   say(`Hey, is this {name}?`) + wait(`Wait for yes`) +
+   say(`Hey {name}, it's Drew with Secure 24. We're an authorized ADT dealer, and this call is recorded. {inspector} did the inspection on your new place on {street} and asked me to reach out. First off, congrats! How's the move going?`) +
+   tip(`Let them talk. Laugh, react, be a human. Calm and slow beats fast and eager.`) +
+   chips([["info","Who is this?"],["notint","Not interested"],["busy","I'm busy"],["email","Send me an email"],["nothome","Not the homeowner"],["dnc","Take me off your list"]])],
 
-  qq1:{tag:"2 · Qualifying Q 1 of 3",
-    say:`"When are you closing on that home?"`,
-    talk:`"Congrats! You're almost there. Hopefully the move goes smooth. Any pets gonna be running around the new place?"`,
-    note:`Type the closing date in the top bar while they talk.`,
-    btns:[["Gives date","qq2","go"],["Already closed / moved in","o_hasequip","obj"]]},
+ ["Set the agenda", () =>
+   say(`Love it. I'll be quick. I've got three quick questions, then I'll tell you what {inspector} set up for you. Fair?`) +
+   tip(`Getting a "yes" here gives you permission to ask questions, and they relax because they know the call is short.`)],
 
-  qq2:{tag:"3 · Qualifying Q 2 of 3",
-    say:`"Did you have security at your old place?"`,
-    talk:`"No worries! I'll make everything super simple for you."`,
-    btns:[["Yes / No","qq3","go"],["Already have ADT","o_adt","obj"],["Have another company","o_something","obj"]]},
+ ["Question 1 · Closing", () =>
+   say(`When do you close?`) + wait(`Type the date at the top`) +
+   say(`Congrats, you're almost there. Any pets moving in with you?`) +
+   tip(`Pets matter: the tech sets the motion sensor so a dog won't set it off.`) +
+   chips([["closed","Already closed / moved in"],["far","Not closing for months"],["equip","House already has a system"]])],
 
-  qq3:{tag:"4 · Qualifying Q 3 of 3",
-    say:`"Is there anything specific that you've seen out there that you want to make sure you have on your system?"`,
-    note:`Whatever they say here, <b>say it back to them</b> in the pitch and the package pick. Their words sell better than yours.`,
-    btns:[["Gives answer / No / Not sure","pitch","go"]]},
+ ["Question 2 · Old place", () =>
+   say(`Did you have security at your old place?`) +
+   ifs(`If yes`, `Nice, so you already know how it works. Anything you wish it did better?`) +
+   ifs(`If no`, `No worries. I'll keep this super simple for you.`) +
+   chips([["adt","Already have ADT"],["other","Have another company"],["cameras","Have cameras"],["diy","Ring / SimpliSafe"]])],
 
-  pitch:{tag:"5 · Pitch — now mention the voucher",
-    say:`<p>"Sounds good {name}. Thanks to {inspector}, we'll be covering your base package plus a voucher towards extras."</p><p>"Here's what that looks like: sensors on all exterior doors, 1 interior motion, touchscreen panel with 2-day battery backup, app access to arm and disarm from anywhere, plus the ADT yard sign and window stickers. Your tech will help you pick extras on install day."</p><p>"Sound fair?"</p>`,
-    note:`Stop talking after "Sound fair?" First one to speak loses.`,
-    btns:[["Sounds good","pick","go"],["How much is it?","o_price","obj"],["Already have cameras","o_cameras","obj"]]},
+ ["Question 3 · What matters", () =>
+   say(`Last one. Is there anything you've seen, around the area or just in general, that you'd want the new house to have covered? Cameras, a smart lock, anything like that?`) +
+   wait(`Listen. Then say it back to them`) +
+   say(`Got it. So [what they said] is the big one. That makes total sense.`) +
+   tip(`<b>Remember their answer.</b> It picks the plan for you in step 7. Their words sell better than yours.`) +
+   chips([["safe","It's a safe area"],["gated","Gated / nice neighborhood"],["guns","I have guns / dogs"],["secluded","We're out in the country"]])],
 
-  pick:{tag:"6 · Package pick",
-    say:`<p>"Most people pick one of three:</p><p><b>Secure</b> is sensors only, $55.99.<br><b>Smart</b> adds one smart thing, like a lock or thermostat, $63.99.<br><b>Complete</b> adds cameras, $69.99.</p><p>Which sounds more like you guys?"</p>`,
-    note:`If they mentioned cameras, a lock or a doorbell in Q3, recommend that package: "You said ___, so Complete is the one."`,
-    btns:[["Secure","close_secure","go"],["Smart","close_smart","go"],["Complete","close_complete","go"],["Which do you recommend?","recommend"]]},
+ ["The offer", () =>
+   say(`Okay, here's the good news. Because you came through {inspector}, we cover your base system, and you get a voucher towards any extras you want.`) +
+   say(`Your base system is sensors on every outside door, a motion sensor inside, a touchscreen panel with a 2-day battery backup, and the app, so you can arm and disarm from anywhere. Plus the ADT yard sign and window stickers, which honestly do half the work.`) +
+   say(`On install day, the tech walks the house with you and helps you use the voucher on extras. Sound fair?`) +
+   tip(`Ask "Sound fair?" and <b>stop talking</b>.`) +
+   chips([["price","How much is it?"],["cameras","Already have cameras"]])],
 
-  recommend:{tag:"6b · Recommend",
-    say:`"Honestly, most new buyers go Smart if they want a lock or thermostat, Complete if they want cameras. Secure is just sensors. Which sounds more like you: sensors only, automation, or cameras?"`,
-    btns:[["Secure","close_secure","go"],["Smart","close_smart","go"],["Complete","close_complete","go"]]},
+ ["Pick the plan", () =>
+   say(`So the only thing you're choosing is your plan. There's three.`) +
+   `<div class="plans">${Object.entries(PLANS).map(([k,p]) =>
+     `<button class="plan ${F.pkg===k?"on":""}" data-pkg="${k}"><span><b>${p.plan}</b><small>${p.what}</small></span><em>${p.price}</em></button>`).join("")}</div>` +
+   say(`All three are locked in for 36 months, so your rate won't go up on you.`) +
+   say(`You mentioned [their Q3 answer], so I'd go with [plan]. Does that sound right?`) +
+   ifs(`If "Which do you recommend?"`, `Most new buyers go Smart if they want a lock or thermostat, and Complete if they want cameras. Secure is just the sensors. Which sounds more like you?`) +
+   tip(`<b>Tap the plan they pick</b>; the next step fills in their numbers. You recommend, they confirm. Don't make them choose from a menu cold.`)],
 
-  close:{tag:"7 · Close",
-    say:`<p>"Perfect. So we do a quick walkthrough, you tell me if you want it installed the day after closing. If yes, we lock it in. If no, no worries."</p><p>"Does {day} morning or afternoon work better for the walkthrough?"</p>`,
-    note:`Give two times, not yes/no. Then go silent.`,
-    btns:[["Booked","booked","go"],["Need to talk to spouse","o_spouse","obj"],["Need to think about it","o_think","obj"],["How much is it?","o_price","obj"]]},
+ ["Voucher + activation", () =>
+   say(`Perfect. With {plan} at {price} a month, your voucher is {voucher} towards extras. Or if you'd rather, you can take a {rebate} rebate instead. It's one or the other.`) +
+   say(`The only thing up front is the {act} activation. That's it.`) +
+   tip(`Voucher <b>or</b> rebate, never both. Most people take the voucher.`)],
 
-  booked:{tag:"8 · Booked",
-    say:`<p>"Awesome. You made a great call. Most people wait until something happens, and you're getting it done before you even move in."</p><p>"Let me read it back: {day}, at the new place on {street}. I'll text you from this number so you have me saved. If anything changes, just text me."</p>`,
-    note:`Confirm day, time and address. Send the confirmation text before you dial the next one. Then end the call.`,
-    btns:[["Next call → Restart","__restart","go"]]},
+ ["The close", () =>
+   say(`Here's how it works. We do a quick walkthrough, you see everything, and if you like it, we lock in your install for the day after you close on {closing}. If not, no hard feelings.`) +
+   say(`I've got {day}, morning or afternoon. Which works better for you?`) +
+   tip(`Give two choices, then <b>go silent</b>. Let them answer.`) +
+   chips([["spouse","Need to talk to my spouse"],["think","Need to think about it"],["expensive","Too expensive"]])],
 
-  end:{tag:"End of call",
-    say:`"No worries at all, {name}. Congrats on the new house. If anything changes before move-in, you've got my number."`,
-    note:`Leave on a good note. Inspectors hear about it either way.`,
-    btns:[["Next call → Restart","__restart","go"]]},
-
-  /* ---------- Objections ---------- */
-  o_something:{obj:true,tag:"Objection · Already have something",
-    say:`"Got it. Is that already installed at the new house, or was that the old place? Most people leave the old one because the new house has totally different entry points. Want me to compare it for 30 seconds so you don't double-pay?"`},
-
-  o_adt:{obj:true,tag:"Objection · Already have ADT",
-    say:`"Perfect, then you already know how it works. Is it transferred to {street} yet? ADT is transferable for free. If it's not set up there yet, I can get it moved over. When do you close?"`},
-
-  o_hasequip:{obj:true,tag:"Objection · Home already has equipment",
-    say:`"Even better. We'll send a tech out, they'll run diagnostics, reuse what we can, replace what we can't. You don't need to buy a whole new system. When do you close?"`},
-
-  o_info:{obj:true,tag:"Objection · How did you get my info?",
-    say:`"From {inspector}. I work directly with them for their buyers after the inspection. Getting the house secured before move-in is one less thing on your list. Was protecting the home something you planned to get to once things slow down?"`},
-
-  o_nothome:{obj:true,tag:"Objection · Not the homeowner",
-    say:`"No problem. Are you renting there on a lease, or just helping the homeowner? If you're on the lease, I can still set it up for you. If not, who's the decision maker?"`},
-
-  o_price:{obj:true,tag:"Objection · How much is it?",
-    say:`"Happy to walk you through what your inspector set up for you. When do you close? I'll show you exactly what's lined up, then you tell me if you want it."`,
-    note:`Before the pitch: don't give price yet, get back to the questions. After the pitch: give it straight. "Most people land between $55.99 and $69.99 a month, locked for 36 months." Full numbers are in the Objections menu under Pricing.`},
-
-  o_notint:{obj:true,tag:"Objection · Not interested (1 of 2)",
-    say:`"Are you just waiting till it closes?"`,
-    btns:[["Yes, waiting / opens up","qq1","go"],["Still no","o_notint2","stop"]]},
-
-  o_notint2:{obj:true,tag:"Objection · Not interested (2 of 2)",
-    say:`"Got it. So you're not planning to protect the home at all?"`,
-    html:`<div class="silent">Stop. Stay silent.</div>`,
-    btns:[["They open up","qq1","go"],["Hard no","end","stop"]]},
-
-  o_dnc:{obj:true,tag:"Objection · Talked to ADT / Take me off",
-    say:`<p><b>If "I already talked to ADT":</b><br>"Ah, you probably talked to a different dealer. Did they already get you set up at the new house, or just a quote?"</p><p><b>If "Take me off your list":</b><br>"Done, you're off. Sorry to catch you in the middle of the move. Congrats on the house."</p>`,
-    note:`<b>"Take me off" means off.</b> Mark them do-not-call and end the call. No pitch after that. It's the law, and it protects your number.`,
-    btns:[["Just a quote / not set up","qq1","go"],["Take me off → end","end","stop"]]},
-
-  o_busy_pick:{obj:true,tag:"Objection · Busy",
-    say:`"Totally get it, you're moving."`,
-    note:`Which kind of busy?`,
-    btns:[["Super busy / send me an email","o_email","obj"],["A little busy / call back later","o_callback","obj"]]},
-
-  o_email:{obj:true,tag:"Objection · Super busy / send email",
-    say:`"Totally get it, you're moving. An email won't make much sense without context. It's specific to your house and what {inspector} set up. Give me 30 seconds now, or I'll call you back at a better time today. When do you close?"`},
-
-  o_callback:{obj:true,tag:"Objection · Call back later",
-    say:`"Absolutely. I'll make you one of my later calls. You free around 4–5pm today? I'll hold your spot."`,
-    note:`Get a real time. Put it in your calendar while you're still on the line.`},
-
-  o_gated:{obj:true,tag:"Objection · Nice / gated neighborhood",
-    say:`"That's awesome. Nice neighborhoods are actually a top target, because they're nice. If someone does get in, does your neighborhood send police? Our monitoring center does. Plus fire and CO monitoring too."`},
-
-  o_guns:{obj:true,tag:"Objection · Guns / dogs",
-    say:`"Glad you've thought about protection already. If you're not home, the gun doesn't help. And we want to protect the dog, not have the dog protect you. We do 24/7 professional monitoring that dispatches police, fire or medical. What's the plan for when you're not there?"`},
-
-  o_secluded:{obj:true,tag:"Objection · Secluded area",
-    say:`"I get it. Those are actually higher risk, no neighbors to see someone in the act. That's exactly why you want the house covered before you move in, not after."`},
-
-  o_cameras:{obj:true,tag:"Objection · Already have cameras",
-    say:`"That's great, you already took a step. Cameras record it. We actually send help. Want me to show you what the difference would be for that house?"`},
-
-  o_diy:{obj:true,tag:"Objection · Ring / Vivint / SimpliSafe",
-    say:`"Totally get it. Quick difference: ours is cellular, not just WiFi, so it still works if the WiFi goes down. Professional install and 24/7 professional monitoring. With Ring, you buy all the equipment and you're the one watching your phone. That's why {inspector} works with us."`,
-    note:`Only quote response times, station counts or warranty terms your office has given you in writing.`},
-
-  o_spouse:{obj:true,tag:"Objection · Need to talk to spouse",
-    say:`<p>"Makes sense. Do you guys usually decide on this stuff together?"</p><p>"If {spouse} were on the phone right now, what do you think they'd say?"</p><p>"Let's just get them on for 2 minutes so you don't have to re-explain it. Are they around, or when are you both home?"</p>`,
-    note:`If they're for it, ask: "If {spouse} is good with it, are you good with it?" Then book the walkthrough with both of them.`},
-
-  o_think:{obj:true,tag:"Objection · Need to think about it",
-    say:`<p>"Totally fair. Usually when someone says that, it's one of three things: the price, the timing, or whether you really need it. Which one is it for you?"</p>`,
-    note:`Tap what they say. Don't guess for them.`,
-    btns:[["The price","o_think_price","obj"],["The timing","o_think_time","obj"],["Not sure I need it","o_think_need","obj"]]},
-
-  o_think_price:{obj:true,tag:"Think about it · Price",
-    say:`"Got it. Is it the monthly, or the activation? Because with the voucher {inspector} set up, most of the equipment is covered. What number would make it a no-brainer?"`,
-    note:`Secure is the lowest entry: $55.99/mo, $99 activation. Offer it before you lose them.`},
-
-  o_think_time:{obj:true,tag:"Think about it · Timing",
-    say:`"Makes sense, you've got a lot going on. That's actually why we do it before move-in, so it's one less thing after. The walkthrough doesn't commit you to anything. Want me to hold the voucher till {day}, or release it?"`},
-
-  o_think_need:{obj:true,tag:"Think about it · Need",
-    say:`"Fair question. Let me ask you this: if someone tried the back door the first week you're in there, would you want to know about it from your phone, or when you get home?"`,
-    note:`Let them answer. Then: "That's all this is."`}
-};
-// one close screen per package (so the close can mention which one they chose)
-[["secure","Secure","$55.99"],["smart","Smart","$63.99"],["complete","Complete","$69.99"]].forEach(([k,n,p]) => {
-  S["close_"+k] = Object.assign({}, S.close, {tag:`7 · Close — ${n} ${p}/mo`});
-});
-
-/* Objection menu order */
-const MENU = [
-  ["Opening", [["o_info","How'd you get my info?"],["o_notint","Not interested"],["o_busy_pick","Busy / send email / call later"],["o_nothome","Not the homeowner"],["o_dnc","Talked to ADT / take me off"]]],
-  ["Already have…", [["o_adt","Already have ADT"],["o_something","Already have something"],["o_hasequip","Home already has equipment"],["o_cameras","Already have cameras"],["o_diy","Ring / Vivint / SimpliSafe"]]],
-  ["Don't need it", [["o_gated","Nice / gated neighborhood"],["o_guns","Guns / dogs"],["o_secluded","Secluded area"]]],
-  ["Closing", [["o_price","How much is it?"],["o_spouse","Need spouse"],["o_think","Need to think about it"]]]
+ ["Booked", () =>
+   say(`Awesome. Honestly, great call. Most people wait until something happens. You'll have it done before you even move in.`) +
+   say(`So I've got you down for {day} at {street}. I'll text you from this number so you have me saved. If anything changes, just text me.`) +
+   say(`Congrats again on the house, {name}.`) +
+   tip(`Send the confirmation text <b>before</b> you dial the next lead. Then tap "New call (clear)" at the top.`)]
 ];
 
-/* ---------- Voicemail / text ---------- */
+/* =========================================================
+   OBJECTIONS  (category, id, title, search words, body)
+   ========================================================= */
+const OBJ = [
+ ["Opening", "info", "Who is this? / How'd you get my info?", "who number calling how got info where",
+   say(`Totally fair question. {inspector}, they did the inspection on {street}. I work with them, and after an inspection they pass their buyers along so the house can get set up before move-in. When do you close?`) +
+   tip(`Answer fast and calm, then go straight to Question 1.`)],
+
+ ["Opening", "notint", "Not interested", "not interested no thanks",
+   say(`Totally fine. Is that because you already have something lined up, or are you just waiting until you close?`) +
+   ifs(`If "waiting till we close"`, `Makes sense. That's actually why I'm calling now, so it's done before you move in and not one more thing after. When do you close?`) +
+   ifs(`If still no`, `Got it. So you're not planning to protect the house at all?`, true) +
+   `<div class="silent">Stop. Stay silent.</div>` +
+   ifs(`If hard no`, `No worries at all. Congrats on the new house, {name}.`, true)],
+
+ ["Opening", "busy", "I'm busy / call me back", "busy call back later bad time driving work",
+   say(`Totally, you're in the middle of a move. I'll make it quick, or I can call you back. Is later today better, around 4 or 5?`) +
+   tip(`Lock a real time and put it in your calendar while they're still on the line.`)],
+
+ ["Opening", "email", "Just send me an email", "email send info text",
+   say(`I can, but honestly it won't make much sense without 30 seconds of context. It's built around your house and what {inspector} set up. Give me 30 seconds now, and if it's not for you, you tell me. Fair?`)],
+
+ ["Opening", "nothome", "Not the homeowner", "not homeowner owner renting rent lease landlord",
+   say(`No problem. Are you renting there, or helping the owner out? If you're on the lease, I can still set it up for you. If not, who's the best person to talk to?`)],
+
+ ["Opening", "dnc", "Take me off your list", "take off list stop calling do not call dnc remove",
+   say(`Done, you're off. Sorry to catch you in the middle of the move. Congrats on the house.`) +
+   tip(`<b>"Take me off" means off.</b> Mark them do-not-call and end the call. No pitch after this. It's the law, and it protects your number.`)],
+
+ ["Opening", "talked", "Already talked to ADT", "already talked adt called before someone called",
+   say(`Ah, you probably talked to another dealer. Did they already get you set up at the new house, or just give you a quote?`) +
+   ifs(`If just a quote`, `Got it. Then let me make sure you're getting what {inspector} set up for you. When do you close?`)],
+
+ ["Already have something", "adt", "Already have ADT", "already have adt",
+   say(`Perfect, then you already know how it works. Is it set up at {street} yet, or is it still at the old place? ADT is transferable for free, so I can get it moved over and there's no gap. When do you close?`)],
+
+ ["Already have something", "other", "Already have another company", "already have something another company system brinks",
+   say(`Got it. Is that installed at the new house, or is it at the old place? Most people leave the old one behind, because the new house has totally different doors and windows. Want me to compare it for 30 seconds so you don't end up paying twice?`)],
+
+ ["Already have something", "equip", "House already has a system", "house has equipment existing system panel already installed",
+   say(`Even better. We'll send a tech out to test it, reuse what we can and replace what we can't, so you're not buying a whole new system. When do you close?`)],
+
+ ["Already have something", "cameras", "Already have cameras", "cameras camera doorbell",
+   say(`That's great, you already took a step. Cameras record it. We send help. Want me to show you what that would look like for the new house?`)],
+
+ ["Already have something", "diy", "Ring / SimpliSafe / Vivint", "ring simplisafe vivint diy wifi nest",
+   say(`Totally get it. Quick difference: ours runs on cellular, not just WiFi, so it still works if the WiFi or power goes down. It's professionally installed and professionally monitored 24/7. With Ring, you buy all the equipment and you're the one watching your phone. That's why {inspector} works with us.`) +
+   tip(`Only quote response times, station counts or warranty terms your office has given you in writing.`)],
+
+ ["Don't need it", "safe", "It's a safe area", "safe area neighborhood never had break in crime",
+   say(`Love that. Most people we set up are in safe areas. It's not really about the neighborhood, it's about the house being covered when you're not there. Plus you get fire and carbon monoxide monitoring too.`)],
+
+ ["Don't need it", "gated", "Gated / nice neighborhood", "gated nice neighborhood hoa community",
+   say(`That's awesome. Honestly, nice neighborhoods are a target because they're nice. If someone does get in, does the gate call the police? We do. Plus fire and carbon monoxide too.`)],
+
+ ["Don't need it", "guns", "I have guns / dogs", "gun guns dog dogs protect myself",
+   say(`Love that you've already thought about protection. But if you're not home, the gun doesn't help. And we'd rather protect the dog than have the dog protect the house. What's the plan for when you're not there?`)],
+
+ ["Don't need it", "secluded", "We're out in the country", "secluded country rural no neighbors far out",
+   say(`I get it. Those are actually higher risk, because there's no neighbor to see anything. That's exactly why you want it covered before you move in, not after.`)],
+
+ ["Don't need it", "closed", "Already closed / moved in", "already closed moved in living there",
+   say(`Congrats! Then let's get you covered now, since you're already sleeping there. Did the house come with any equipment, or is it a blank slate?`)],
+
+ ["Don't need it", "far", "Not closing for months", "closing far out months later not yet",
+   say(`Perfect, that's actually the best time. We lock everything in now, and install is the day after you close, so it's ready day one. When's the closing?`)],
+
+ ["Price & closing", "price", "How much is it?", "how much price cost monthly",
+   ifs(`Before the offer`, `Happy to. It depends on what you want covered, so let me ask you two quick things and I'll give you exact numbers. When do you close?`) +
+   ifs(`After the offer`, `Most people land between $55.99 and $69.99 a month, locked for 36 months. Let me show you which one fits you.`) +
+   tip(`Before the offer, go back to the questions. After the offer, give it straight and go to "Pick the plan."`)],
+
+ ["Price & closing", "expensive", "Too expensive", "too expensive afford money budget cheaper",
+   say(`Totally fair. Too expensive compared to what?`) + wait(`Let them answer`) +
+   say(`Is it the monthly or the activation?`) +
+   ifs(`If the monthly`, `Then let's go with Secure. It's $55.99 and you still get the full base system and 24/7 monitoring.`) +
+   ifs(`If the activation`, `Got it. Keep in mind the voucher covers your extras, so the activation is the only thing up front. Does that change it?`)],
+
+ ["Price & closing", "spouse", "Need to talk to my spouse", "spouse wife husband partner talk",
+   say(`Makes sense. Do you two usually decide on stuff like this together?`) +
+   say(`If {spouse} were on the phone right now, what do you think they'd say?`) +
+   ifs(`If "they'd be good with it"`, `So if {spouse} is good with it, you're good with it? Then let's just get them on for two minutes so you don't have to re-explain it. Are they around?`) +
+   ifs(`If not around`, `No problem. When are you both home? I'll call you both then.`)],
+
+ ["Price & closing", "think", "Need to think about it", "think about it think over not sure",
+   say(`Totally fair. Usually when someone says that, it's one of three things: the price, the timing, or whether you really need it. Which one is it for you?`) +
+   ifs(`If the price`, `Is it the monthly or the activation? Because with the voucher, the extras are covered.`) +
+   ifs(`If the timing`, `Makes sense, you've got a lot going on. That's why we do it before move-in, so it's one less thing after. The walkthrough doesn't lock you into anything. Want me to hold the voucher until {day}?`) +
+   ifs(`If the need`, `Fair question. If someone tried the back door your first week in, would you want to find out from your phone, or when you get home?`)]
+];
+
+/* =========================================================
+   VOICEMAIL / TEXT
+   ========================================================= */
 const VM = [
-  ["Voicemail 1", `Hey {name}, Drew with Secure 24, ADT dealer. Your inspector {inspector} had me reach out after your inspection on {street}. They set aside a voucher for you for the new house. Wanted to make sure you got it before move-in. I'll try you again.`],
-  ["Voicemail 2", `Hey {name}, Drew again with Secure 24. Just closing out your file from {inspector}. Wanted to see if you want me to keep that voucher held for you, or close it out. Let me know.`],
-  ["Text", `Hey {name}, Drew with Secure 24 (ADT). Your inspector {inspector} had me hold a voucher for your new place on {street}. Want me to keep holding it for you, or release it?`]
+  ["Voicemail 1 (first no-answer)", `Hey {name}, it's Drew with Secure 24, the ADT dealer. {inspector} did the inspection on your new place on {street} and asked me to reach out. They set aside a voucher for you for the new house, and I want to make sure you get it before you move in. I'll try you again soon.`],
+  ["Text (right after Voicemail 1)", `Hey {name}, Drew with Secure 24 (ADT). {inspector} asked me to reach out about your new place on {street}. They set aside a voucher for you. Want me to hold it for you?`],
+  ["Voicemail 2 (last attempt)", `Hey {name}, Drew again with Secure 24. I'm closing out your file from {inspector}, and wanted to see if you want me to keep that voucher held for you. Give me a call or text back at this number.`]
 ];
 
-/* ---------- Navigation ----------
-   history: every screen visited (for Back)
-   returnTo: the flow screen you were on before you jumped into objections */
-let cur = "opener", history = [], returnTo = null;
+/* =========================================================
+   Render
+   ========================================================= */
+const $ = id => document.getElementById(id);
 
-function go(id){
-  if(id === "__restart") return restart();
-  if(id === "__return"){ const r = returnTo || "opener"; returnTo = null; history.push(cur); cur = r; return render(); }
-  const target = S[id];
-  if(target && target.obj && !S[cur].obj) returnTo = cur;          // entering objections from the flow
-  if(target && !target.obj) returnTo = null;                       // moved forward in the flow
-  history.push(cur); cur = id; render();
+function renderScript(){
+  $("v-script").innerHTML = STEPS.map(([title, body], i) =>
+    `<div class="step" id="s${i}"><h3><i>${i+1}</i>${title}</h3>${fill(body())}</div>`).join("");
 }
-function back(){
-  if(!history.length) return;
-  cur = history.pop();
-  if(!S[cur].obj) returnTo = null;
-  render();
-}
-function restart(){ cur = "opener"; history = []; returnTo = null; closeSheet(); render(); }
-
-function render(){
-  const s = S[cur], m = document.getElementById("main");
-  let h = `<div class="tag ${s.obj?"obj":""}">${s.tag}</div><div class="card">`;
-  h += `<div class="lbl">Say</div><div class="say">${fill(s.say)}</div>`;
-  if(s.html) h += s.html;
-  if(s.talk) h += `<div class="talk"><div class="lbl">Then</div>${fill(s.talk)}</div>`;
-  if(s.note) h += `<div class="note">${fill(s.note)}</div>`;
-  h += `</div><div class="btns">`;
-  if(s.obj && returnTo) h += btn(`↩ Back to where I was (${S[returnTo].tag.replace(/^[\d·b ]+/,"")})`, "__return", "back");
-  (s.btns||[]).forEach(b => h += btn(b[0], b[1], b[2]||""));
-  h += `</div>`;
-  m.innerHTML = h;
-  document.getElementById("backBtn").style.opacity = history.length ? 1 : .4;
-  window.scrollTo(0,0);
-}
-const btn = (label, to, cls) => `<button class="btn ${cls}" data-go="${to}">${esc(label)}<span class="arrow">›</span></button>`;
-
-/* ---------- Sheets (objections / VM) ---------- */
-const sheet = document.getElementById("sheet"), panel = document.getElementById("panel");
-function openObjections(){
-  let h = `<div class="head"><strong style="font-size:18px">Objections</strong><button class="x" data-close>Close</button></div>`;
-  MENU.forEach(([title, items]) => {
-    h += `<h2>${title}</h2><div class="grid">`;
-    items.forEach(([id,label]) => h += btn(label, id, "obj"));
-    h += `</div>`;
+function renderObj(){
+  const q = $("q").value.trim().toLowerCase();
+  let h = "", last = "";
+  OBJ.forEach(([cat, id, title, words, body]) => {
+    if(q && !(title+" "+words+" "+cat).toLowerCase().includes(q)) return;
+    if(cat !== last){ h += `<div class="cat">${cat}</div>`; last = cat; }
+    h += `<div class="obj" id="o-${id}"><h4>${title}</h4>${fill(body)}</div>`;
   });
-  h += `<h2>Pricing (36-month guaranteed rate)</h2>
-  <div class="card" style="padding:12px 14px">
-    <table class="price">
-      <tr><th>Package</th><th>Monthly</th><th>Activation</th></tr>
-      <tr><td><b>Secure</b><br><small style="color:var(--dim)">sensors</small></td><td>$55.99</td><td>$99</td></tr>
-      <tr><td><b>Smart</b><br><small style="color:var(--dim)">+ lock / thermostat</small></td><td>$63.99</td><td>$99</td></tr>
-      <tr><td><b>Complete</b><br><small style="color:var(--dim)">+ cameras</small></td><td>$69.99</td><td>$199</td></tr>
-    </table>
-    <table class="price" style="margin-top:12px">
-      <tr><th>Package</th><th>Voucher</th><th>or Rebate</th></tr>
-      <tr><td>Secure</td><td>$250</td><td>$100</td></tr>
-      <tr><td>Smart</td><td>$500</td><td>$100</td></tr>
-      <tr><td>Complete</td><td>$1,000</td><td>$200</td></tr>
-    </table>
-    <div class="note">Voucher <b>or</b> rebate, never both. Don't name a number until after the 3 questions.</div>
-  </div>`;
-  panel.innerHTML = h; sheet.classList.add("open"); panel.scrollTop = 0;
+  $("objList").innerHTML = h || `<div class="empty">No match. Try a shorter word.</div>`;
 }
-function openVM(){
-  let h = `<div class="head"><strong style="font-size:18px">Voicemail & text</strong><button class="x" data-close>Close</button></div>`;
-  VM.forEach(([t, body], i) => {
-    h += `<h2>${t}</h2><div class="card"><div class="say" style="font-size:19px">"${fill(body)}"</div>
-      <div class="btns"><button class="btn copy" data-copy="${i}">Copy ${t.toLowerCase()}</button></div></div>`;
-  });
-  h += `<div class="note" style="margin-top:14px">Leave VM 1 on the first no-answer, VM 2 on the last. Send the text right after VM 1.</div>`;
-  panel.innerHTML = h; sheet.classList.add("open"); panel.scrollTop = 0;
+function renderVM(){
+  $("v-vm").innerHTML = VM.map(([t, body], i) =>
+    `<div class="step"><h3>${t}</h3><p class="say sm">“${fill(body)}”</p><button class="copy" data-copy="${i}">Copy</button></div>`).join("");
 }
-function closeSheet(){ sheet.classList.remove("open"); }
+function renderAll(){ renderScript(); renderObj(); renderVM(); updateWho(); }
 
-function copy(text){
-  const done = () => { const t = document.getElementById("toast"); t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1200); };
-  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => fallback());
-  else fallback();
-  function fallback(){ const a = document.createElement("textarea"); a.value = text; document.body.appendChild(a); a.select();
-    try{ document.execCommand("copy"); done(); }catch(e){} a.remove(); }
+/* ---------- Tabs ---------- */
+let tab = "script", scrollPos = {script:0, obj:0, vm:0}, cameFromScript = false;
+function showTab(t){
+  scrollPos[tab] = window.scrollY;
+  tab = t;
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-"+t));
+  $("backFab").classList.toggle("on", t === "obj" && cameFromScript);
+  window.scrollTo(0, scrollPos[t]);
 }
+function jumpToObjection(id){
+  $("q").value = ""; renderObj();
+  cameFromScript = true;
+  scrollPos.script = window.scrollY;
+  showTab("obj");
+  const el = $("o-"+id);
+  if(el){ el.scrollIntoView({block:"start"}); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+}
+function setHeaderHeight(){ document.documentElement.style.setProperty("--hh", $("hdr").offsetHeight + "px"); }
 
-/* ---------- Fields panel ---------- */
-const fieldsEl = document.getElementById("fields"), whoBtn = document.getElementById("whoBtn");
+/* ---------- Fields ---------- */
 function updateWho(){
-  document.getElementById("whoName").textContent = F.name ? `${F.name}${F.spouse?" & "+F.spouse:""}` : "Tap to fill in names";
-  const sub = [F.inspector && "Insp: "+F.inspector, F.street, F.closing && "Close: "+F.closing].filter(Boolean).join(" · ");
-  document.getElementById("whoSub").textContent = sub || "Prospect · Inspector · Street";
+  $("whoName").textContent = F.name ? F.name + (F.spouse ? " & " + F.spouse : "") : "Tap to fill in names";
+  const sub = [F.inspector && "Insp: "+F.inspector, F.street, F.closing && "Close: "+F.closing, PLANS[F.pkg] && PLANS[F.pkg].plan].filter(Boolean).join(" · ");
+  $("whoSub").textContent = sub || "Prospect · Inspector · Street · Closing";
 }
+function setField(k, v){ F[k] = v; if(store){ v ? store.setItem("f_"+k, v) : store.removeItem("f_"+k); } }
 function toggleFields(open){
-  const o = open ?? !fieldsEl.classList.contains("open");
-  fieldsEl.classList.toggle("open", o); whoBtn.setAttribute("aria-expanded", o);
-  if(!o) render();
+  const o = open ?? !$("fields").classList.contains("open");
+  $("fields").classList.toggle("open", o);
+  $("whoEdit").textContent = o ? "Close" : "Edit";
+  setHeaderHeight();
 }
 document.querySelectorAll("[data-f]").forEach(inp => {
   inp.value = F[inp.dataset.f];
-  inp.addEventListener("input", () => {
-    F[inp.dataset.f] = inp.value.trim();
-    if(store) store.setItem("f_"+inp.dataset.f, F[inp.dataset.f]);
-    updateWho(); render();
-  });
+  inp.addEventListener("input", () => { setField(inp.dataset.f, inp.value.trim()); renderAll(); });
 });
-whoBtn.onclick = () => toggleFields();
-document.getElementById("doneBtn").onclick = () => toggleFields(false);
-document.getElementById("clearBtn").onclick = () => {
-  Object.keys(F).forEach(k => { F[k] = ""; if(store) store.removeItem("f_"+k); });
+$("whoBtn").onclick = () => toggleFields();
+$("doneBtn").onclick = () => toggleFields(false);
+$("clearBtn").onclick = () => {
+  Object.keys(F).forEach(k => setField(k, ""));
   document.querySelectorAll("[data-f]").forEach(i => i.value = "");
-  updateWho(); render();
+  cameFromScript = false; scrollPos = {script:0, obj:0, vm:0};
+  renderAll(); toggleFields(true); showTab("script"); window.scrollTo(0,0);
 };
+
+/* ---------- Copy ---------- */
+function copy(text){
+  const done = () => { const t = $("toast"); t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1200); };
+  const fallback = () => { const a = document.createElement("textarea"); a.value = text; document.body.appendChild(a); a.select();
+    try{ document.execCommand("copy"); done(); }catch(e){} a.remove(); };
+  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
 
 /* ---------- Events ---------- */
 document.addEventListener("click", e => {
-  const g = e.target.closest("[data-go]");
-  if(g){ closeSheet(); go(g.dataset.go); return; }
-  const c = e.target.closest("[data-copy]");
-  if(c){ copy(plain(VM[+c.dataset.copy][1])); return; }
-  if(e.target.closest("[data-close]") || e.target === sheet) closeSheet();
+  const t = e.target.closest("[data-tab]");   if(t){ if(t.dataset.tab !== "obj") cameFromScript = false; return showTab(t.dataset.tab); }
+  const o = e.target.closest("[data-obj]");   if(o) return jumpToObjection(o.dataset.obj);
+  const p = e.target.closest("[data-pkg]");   if(p){ setField("pkg", F.pkg === p.dataset.pkg ? "" : p.dataset.pkg); return renderAll(); }
+  const c = e.target.closest("[data-copy]");  if(c) return copy(plain(VM[+c.dataset.copy][1]));
 });
-document.getElementById("backBtn").onclick = back;
-document.getElementById("objBtn").onclick = openObjections;
-document.getElementById("vmBtn").onclick = openVM;
-document.getElementById("restartBtn").onclick = () => { if(cur === "opener" || confirm("Restart from the opener?")) restart(); };
+$("backFab").onclick = () => { cameFromScript = false; showTab("script"); };
+$("q").addEventListener("input", () => { renderObj(); window.scrollTo(0, 0); });
+window.addEventListener("resize", setHeaderHeight);
 
-updateWho(); render();
+renderAll(); setHeaderHeight();
 </script>
 </body>
 </html>
