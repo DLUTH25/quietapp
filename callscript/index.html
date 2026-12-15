@@ -27,40 +27,39 @@
   .who b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .who small{display:block;color:var(--dim);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .who span{color:var(--accent);font-size:14px;font-weight:700}
-  .fields{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px;max-height:62vh;overflow:auto}
+  .fields{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px}
   .fields.open{display:grid}
   .fields label{font-size:12px;color:var(--dim);display:flex;flex-direction:column;gap:4px}
   .fields input{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--text);background:var(--card2);
     border:1px solid var(--line);border-radius:10px;padding:10px}
   .fields .full{grid-column:1/-1}
-  .fields .sec{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:4px}
   .fields .row{grid-column:1/-1;display:flex;gap:8px}
   .fields .row button{flex:1;padding:12px;border-radius:10px;background:var(--card2);font-weight:700}
   .fields .row .done{background:var(--accent);color:#fff}
 
-  /* step jump bar (script tab only) */
-  .jump{display:flex;gap:6px;overflow-x:auto;margin:8px -12px 0;padding:0 12px;scrollbar-width:none}
-  .jump::-webkit-scrollbar{display:none}
-  .jump button{flex:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700;color:var(--dim)}
-  .jump button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-  body:not(.t-script) .jump{display:none}
+  /* ---------- Lead type picker ---------- */
+  .leads{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .lead{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;text-align:left;min-height:58px}
+  .lead b{display:block;font-size:16px}
+  .lead small{display:block;font-size:12px;color:var(--dim)}
+  .lead.on{border-color:var(--accent);background:#0f1d33}
+  .lead.on small{color:#93c5fd}
 
   /* ---------- Bottom tab bar ---------- */
-  nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(4,1fr);
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:1fr 1fr;
     background:rgba(11,13,16,.97);border-top:1px solid var(--line);padding:6px 6px env(safe-area-inset-bottom)}
-  nav button{background:none;padding:8px 2px 10px;font-size:13px;font-weight:700;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:12px}
+  nav button{background:none;padding:8px 2px 10px;font-size:14px;font-weight:700;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:12px}
   nav button i{font-style:normal;font-size:20px;line-height:1}
   nav button.on{color:var(--text);background:var(--card)}
   nav button[data-tab=obj].on{color:var(--warn)}
 
-  /* ---------- Content ---------- */
+  /* ---------- Script ---------- */
   .view{display:none;padding:14px 12px 30px}
   .view.on{display:block}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;margin-bottom:14px;scroll-margin-top:var(--hh,150px)}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 6px;margin-bottom:14px}
   .step h3{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:flex;gap:8px;align-items:center}
   .step h3 i{font-style:normal;background:var(--accent);color:#fff;border-radius:999px;min-width:24px;height:24px;
     display:inline-flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:0}
-  .step h3 em{font-style:normal;color:var(--dim);font-weight:600;letter-spacing:.04em}
   .say{font-size:21px;line-height:1.4;font-weight:600;margin:0 0 12px}
   .say.sm{font-size:19px}
   .wait{font-size:13px;font-weight:800;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin:-2px 0 12px}
@@ -74,145 +73,78 @@
   .tip b{color:var(--warn)}
   .silent{font-size:24px;font-weight:800;color:var(--warn);margin:0 0 12px}
   .tok{color:var(--tok)} .tok.empty{opacity:.65}
-  .next{width:100%;min-height:52px;border-radius:14px;background:var(--accent);color:#fff;font-weight:800;font-size:17px;margin-top:4px}
-
-  .picks{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
-  .picks.row{flex-direction:row}
-  .pick{flex:1;display:flex;align-items:center;gap:10px;background:var(--card2);border:2px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left}
-  .pick b{font-size:18px}
-  .pick small{display:block;color:var(--dim);font-size:13px}
-  .pick em{margin-left:auto;font-style:normal;font-weight:800;font-size:18px}
-  .pick.on{border-color:var(--go);background:#0f2a1a}
-  .picks.row .pick{justify-content:center;font-weight:800;font-size:18px}
+  .done-box{text-align:center;color:var(--dim);font-size:15px;padding:6px 0 18px}
+  .done-box b{display:block;color:var(--go);font-size:18px;margin-bottom:2px}
 
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
   .chips .lbl{width:100%;font-size:12px;color:var(--dim);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
   .chip{background:#2a1f0a;border:1px solid #5a4416;color:#fcd68a;border-radius:999px;padding:9px 13px;font-size:15px;font-weight:600}
 
-  .check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
-  .check:first-of-type{border-top:0}
-  .box{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);margin-top:2px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#04210f}
-  .check.on .box{background:var(--go);border-color:var(--go)}
-  .check.on .say{opacity:.45}
-  .check .say{margin:0 0 4px}
-  .check small{display:block;color:var(--warn);font-size:13px;font-weight:600}
-
-  /* ---------- Objections ---------- */
-  .search{position:sticky;top:var(--hh,74px);z-index:3;background:var(--bg);padding:2px 0 10px}
-  .search input{width:100%;font:inherit;font-size:17px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+  /* ---------- Objections (drop-downs) ---------- */
+  .search{position:sticky;top:var(--hh,74px);z-index:3;background:var(--bg);padding:2px 0 10px;display:flex;gap:8px}
+  .search input{flex:1;min-width:0;font:inherit;font-size:17px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .search button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;font-size:14px;font-weight:700;color:var(--dim)}
   .cat{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--warn);margin:18px 4px 8px}
-  .obj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 6px;margin-bottom:10px;scroll-margin-top:calc(var(--hh,74px) + 70px)}
-  .obj h4{margin:0 0 10px;font-size:18px;color:#fcd68a}
-  .obj.flash{animation:flash 1.6s ease}
-  @keyframes flash{0%,40%{border-color:var(--warn);box-shadow:0 0 0 3px rgba(245,158,11,.35)}100%{border-color:var(--line);box-shadow:none}}
+  .cat:first-child{margin-top:4px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;scroll-margin-top:calc(var(--hh,74px) + 70px)}
+  summary{list-style:none;cursor:pointer;padding:15px 16px;font-size:17px;font-weight:700;color:#fcd68a;display:flex;align-items:center;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"▾";margin-left:auto;color:var(--dim);transition:transform .15s}
+  details[open] summary::after{transform:rotate(180deg)}
+  details[open]{border-color:#5a4416}
+  details .body{padding:0 16px 4px}
+  details.flash{animation:flash 1.6s ease}
+  @keyframes flash{0%,40%{border-color:var(--warn);box-shadow:0 0 0 3px rgba(245,158,11,.35)}100%{box-shadow:none}}
   .empty{color:var(--dim);text-align:center;padding:30px 0}
   .backfab{position:fixed;left:12px;right:12px;bottom:calc(var(--navh) + 10px);z-index:7;display:none;
     min-height:52px;border-radius:14px;background:var(--accent);color:#fff;font-weight:800;font-size:17px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
   .backfab.on{display:block}
   #v-obj{padding-bottom:90px}
-
-  /* ---------- Cheat sheet ---------- */
-  .sheet h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:20px 4px 8px}
-  .sheet h2:first-child{margin-top:0}
-  .tbl{width:100%;border-collapse:collapse;font-size:14px}
-  .tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  .tbl th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
-  .tbl td:first-child{font-weight:700}
-  .tbl td.r{text-align:right;white-space:nowrap}
-  .scroll{overflow-x:auto}
-  .scroll .tbl{min-width:560px}
-  ul.notes{margin:0;padding-left:20px;font-size:15px}
-  ul.notes li{margin-bottom:6px}
-
-  .copy{width:100%;min-height:50px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-weight:700;margin-top:4px}
-  .toast{position:fixed;left:50%;bottom:calc(var(--navh) + 20px);transform:translateX(-50%);background:var(--go);color:#04210f;
-    font-weight:700;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .2s;z-index:20;pointer-events:none}
-  .toast.show{opacity:1}
 </style>
 </head>
-<body class="t-script">
+<body>
 
 <header id="hdr">
   <button class="who" id="whoBtn">
-    <div><b id="whoName">Tap to fill in the lead</b><small id="whoSub">Name · Inspector · Street · Closing</small></div>
+    <div><b id="whoName">Tap to fill in the lead</b><small id="whoSub">Name · Street</small></div>
     <span id="whoEdit">Edit</span>
   </button>
   <div class="fields" id="fields">
-    <div class="sec">Lead</div>
     <label>Prospect name<input data-f="name" autocomplete="off" autocapitalize="words"></label>
     <label>Spouse name<input data-f="spouse" autocomplete="off" autocapitalize="words"></label>
     <label>Inspector name<input data-f="inspector" autocomplete="off" autocapitalize="words"></label>
     <label>Inspection company<input data-f="company" autocomplete="off" autocapitalize="words" placeholder="Pillar to Post"></label>
     <label class="full">New address / street<input data-f="street" autocomplete="off" autocapitalize="words"></label>
-    <label>Closing date<input data-f="closing" autocomplete="off" placeholder="Jan 9"></label>
-    <label>Install day (day after)<input data-f="install" autocomplete="off" placeholder="Saturday the 10th"></label>
-    <div class="sec">What you learn on the call</div>
-    <label># of outside doors<input data-f="doors" inputmode="numeric" autocomplete="off" placeholder="3"></label>
-    <label>Pets / kids<input data-f="pets" autocomplete="off" placeholder="the dog"></label>
-    <label class="full">What matters most to them (Q3)<input data-f="matters" autocomplete="off" placeholder="seeing who's at the door"></label>
     <div class="row"><button id="clearBtn">New call (clear)</button><button class="done" id="doneBtn">Done</button></div>
   </div>
-  <div class="jump" id="jump"></div>
 </header>
 
 <section class="view on" id="v-script"></section>
 <section class="view" id="v-obj">
-  <div class="search"><input id="q" type="search" placeholder="Search: spouse, price, ring…" autocomplete="off"></div>
+  <div class="search"><input id="q" type="search" placeholder="Search objections…" autocomplete="off"><button id="collapse">Close all</button></div>
   <div id="objList"></div>
 </section>
-<section class="view sheet" id="v-info"></section>
-<section class="view" id="v-vm"></section>
 
 <button class="backfab" id="backFab">← Back to script</button>
 <nav>
   <button data-tab="script" class="on"><i>📄</i>Script</button>
   <button data-tab="obj"><i>🛡️</i>Objections</button>
-  <button data-tab="info"><i>💲</i>Cheat Sheet</button>
-  <button data-tab="vm"><i>💬</i>VM / Text</button>
 </nav>
-<div class="toast" id="toast">Copied</div>
 
 <script>
 /* =========================================================
-   Data you type at the top fills into every line in yellow.
+   Fields you type at the top fill into every line in yellow.
    ========================================================= */
-const LABELS = {name:"Name",spouse:"Spouse",inspector:"Inspector",company:"Inspection company",street:"Street",
-  closing:"Closing date",install:"Install day",doors:"#",pets:"pets / kids",matters:"what they told you",
-  plan:"Plan",price:"Price",voucher:"Voucher",rebate:"Rebate",act:"Activation",rule:"voucher rule",
-  equip:"$ equipment",total:"$ total",window:"time window"};
-const RETAIL = {door:159, motion:249, panel:349};
-const PLANS = {
-  secure:  {plan:"Secure",   price:"$55.99", v:250,  rebate:"$100", act:"$99",  what:"Sensors, motion, panel, app",
-            rule:"Can't be used on cameras. Sensors and safety devices only.", video:""},
-  smart:   {plan:"Smart",    price:"$63.99", v:500,  rebate:"$100", act:"$99",  what:"Adds a smart lock, thermostat or garage",
-            rule:"Must go towards at least one automation device (lock, thermostat, garage). No cameras.", video:""},
-  complete:{plan:"Complete", price:"$69.99", v:1000, rebate:"$200", act:"$199", what:"Adds cameras",
-            rule:"Must include one video device. Max 2 cameras.", video:", and your video monitoring at the home"}
-};
-const money = n => "$" + n.toLocaleString("en-US");
+const LABELS = {name:"Name", spouse:"Spouse", inspector:"Inspector", company:"Inspection company", street:"Street", source:"Source"};
 const store = (() => { try { return window.sessionStorage; } catch(e){ return null; } })();
-const KEYS = ["name","spouse","inspector","company","street","closing","install","doors","pets","matters","pkg","win"];
+const KEYS = ["name","spouse","inspector","company","street","lead"];
 const F = {}; KEYS.forEach(k => F[k] = (store && store.getItem("f_"+k)) || "");
-let CHK = {}; try { CHK = JSON.parse((store && store.getItem("chk")) || "{}"); } catch(e){}
+if(!F.lead) F.lead = "inspector";
 
-function val(k){
-  const p = PLANS[F.pkg], d = parseInt(F.doors, 10);
-  const equip = d > 0 ? d*RETAIL.door + RETAIL.motion + RETAIL.panel : 0;
-  switch(k){
-    case "equip":   return equip ? money(equip) : "";
-    case "total":   return equip && p ? money(equip + p.v) : "";
-    case "voucher": return p ? money(p.v) : "";
-    case "video":   return p ? p.video : "";
-    case "window":  return F.win;
-  }
-  if(p && k in p) return p[k];
-  return F[k] || "";
-}
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const val = k => k === "source" ? LEAD().source() : (F[k] || "");
 const fill = s => s.replace(/\{(\w+)\}/g, (m,k) => { const v = val(k);
-  if(k === "video") return esc(v);
   return v ? `<span class="tok">${esc(v)}</span>` : `<span class="tok empty">[${LABELS[k]||k}]</span>`; });
-const plain = s => s.replace(/\{(\w+)\}/g, (m,k) => val(k) || `[${LABELS[k]||k}]`).replace(/<[^>]+>/g,"");
 
 /* writing helpers */
 const say  = t => `<p class="say">“${t}”</p>`;
@@ -222,123 +154,114 @@ const tip  = t => `<div class="tip">${t}</div>`;
 const ifs  = (label, ...lines) => { const no = lines[lines.length-1] === true; if(no) lines.pop();
   return `<div class="branch ${no?"no":""}"><div class="bl">${label}</div>${lines.map(sm).join("")}</div>`; };
 const chips = list => `<div class="chips"><span class="lbl">If they say</span>${list.map(([id,l]) => `<button class="chip" data-obj="${id}">${l}</button>`).join("")}</div>`;
-const check = (id, line, note) => `<div class="check ${CHK[id]?"on":""}" data-chk="${id}"><div class="box">${CHK[id]?"✓":""}</div><div>${sm(line)}${note?`<small>${note}</small>`:""}</div></div>`;
 
 /* =========================================================
-   THE SCRIPT  — your pages, Hormozi-style (CLOSER):
-   Clarify · Label · Overview past · Sell the vacation · Explain concerns · Reinforce
+   LEAD TYPES — the opener and "how'd you get my info" change.
+   {source} = who sent them to you, used in the objections.
    ========================================================= */
-const STEPS = [
- ["open", "Opener", "Intro", () =>
-   say(`Hey, is this {name}?`) + wait(`Wait for yes`) +
-   say(`Hey {name}, it's Drew with Secure 24, we're an authorized ADT dealer. I'm the security contact for {inspector} with {company}. They did your inspection on {street}. First off, congrats on the house!`) +
-   wait(`Let them react`) +
-   say(`{inspector} asked me to reach out because they set something up for you for the new place. But before I tell you what it is, I want to make sure it actually makes sense for you. Can I ask you a couple quick things?`) +
-   tip(`<b>Don't mention free equipment, the install or the voucher yet.</b> "They set something up for you" makes them curious, and curious people stay on the phone. "Make sure it makes sense for you" means you're qualifying them, not chasing them.`) +
-   chips([["info","How'd you get my info?"],["notint","Not interested"],["busy","Busy / call back"],["email","Send me an email"],["notyet","Haven't closed / moved in"],["nothome","Not the homeowner"],["dnc","Take me off the list"]])],
+const LEADS = {
+  inspector: {
+    name:"Home Inspector", note:"Most common",
+    source: () => F.inspector || "your inspector",
+    opener:
+      say(`Hey, is this {name}?`) + wait(`Wait for yes`) +
+      say(`Hey {name}, it's Drew with Secure 24, we're an authorized ADT dealer. I'm the security contact for {inspector} with {company}. They did your inspection on {street}. First off, congrats on the house!`) +
+      wait(`Let them react`) +
+      say(`{inspector} asked me to reach out because they set something up for you for the new place. But before I tell you what it is, I want to make sure it actually makes sense for you. Can I ask you a couple quick things?`),
+    info:
+      say(`I work directly with {inspector} with {company}. I call their buyers after the inspection about getting the home protected. Was that going to be a priority once things slow down?`),
+    q1: `When are you closing on the home?`
+  },
+  markspain: {
+    name:"Mark Spain", note:"Sold to Mark Spain",
+    source: () => "Mark Spain",
+    opener:
+      say(`Hey, is this {name}?`) + wait(`Wait for yes`) +
+      say(`Hey {name}, it's Drew with Secure 24, we're an authorized ADT dealer. I work with Mark Spain Real Estate, and I reach out to their clients who are on the move. First off, congrats on selling the house!`) +
+      wait(`Let them react`) +
+      say(`I've got something set up for you for the next place. But before I tell you what it is, I want to make sure it actually makes sense for you. Can I ask you a couple quick things?`),
+    info:
+      say(`Through Mark Spain Real Estate. I work with their clients who are moving, to get the next home protected. Was that going to be a priority once you're settled in?`),
+    q1: `So where are you headed next? And when's the move?`
+  },
+  relocation: {
+    name:"Relocation", note:"Change of address",
+    source: () => "we",
+    opener:
+      say(`Hey, is this {name}?`) + wait(`Wait for yes`) +
+      say(`Hey {name}, it's Drew with Secure 24, we're an authorized ADT dealer. I work with new homeowners in the area, and I got a notification about your change of address to {street}. First off, congrats on the move!`) +
+      wait(`Let them react`) +
+      say(`I've got something set up for new homeowners moving in. But before I tell you what it is, I want to make sure it actually makes sense for you. Can I ask you a couple quick things?`),
+    info:
+      say(`I work with new homeowners in your area, and I got a notification about your change of address. Was protecting the home a priority for you there?`),
+    q1: `When's the move date?`
+  },
+  spectora: {
+    name:"Spectora", note:"Inspector's report app",
+    source: () => F.inspector || "your inspector",
+    opener:
+      say(`Hey, is this {name}?`) + wait(`Wait for yes`) +
+      say(`Hey {name}, it's Drew with Secure 24, we're an authorized ADT dealer. I'm the security partner through Spectora, the platform {inspector} used for your inspection report on {street}. First off, congrats on the house!`) +
+      wait(`Let them react`) +
+      say(`Your inspector's got something set up for you for the new place. But before I tell you what it is, I want to make sure it actually makes sense for you. Can I ask you a couple quick things?`),
+    info:
+      say(`Your inspector, {inspector}, runs their inspections through Spectora, and we're the security partner for their buyers. Was protecting the home going to be a priority once things slow down?`),
+    q1: `When are you closing on the home?`
+  }
+};
+const ORDER = ["inspector","markspain","relocation","spectora"];
+const LEAD = () => LEADS[F.lead] || LEADS.inspector;
 
- ["clarify", "Clarify", "Why they'd want it", () =>
+/* =========================================================
+   THE SCRIPT — intro through the 3 questions
+   ========================================================= */
+const STEPS = () => [
+ ["Opener", () =>
+   LEAD().opener +
+   tip(`<b>Don't mention free equipment, the install or the voucher yet.</b> "Something set up for you" makes them curious. "Make sure it makes sense for you" means you're qualifying them, not chasing them.`) +
+   chips([["info","How'd you get my info?"],["notint","Not interested"],["busy","Busy / call back"],["email","Send me an email"],["notyet","Haven't closed yet"],["nothome","Not the homeowner"],["dnc","Take me off the list"]])],
+
+ ["Clarify", () =>
    say(`Out of curiosity, has security even been on your radar for the new place? Or is it one of those things you figured you'd get to once things slow down?`) +
    ifs(`If it's on their radar`, `Love it. What got it on your radar?`) +
-   ifs(`If "not really"`, `Totally normal, you've got a hundred things going on with the move. That's actually why {inspector} has me call before you move in, so it's one less thing on your list.`) +
-   tip(`Whatever reason they give you here, you'll say it back to them before the close. People believe what <b>they</b> say, not what you say.`)],
+   ifs(`If "not really"`, `Totally normal, you've got a hundred things going on with the move. That's exactly why I call before you move in, so it's one less thing on your list.`) +
+   tip(`Whatever reason they give you here, say it back to them later. People believe what <b>they</b> say, not what you say.`)],
 
- ["rapport", "Rapport", "Question 1", () =>
-   say(`When are you closing on the home?`) + wait(`Type closing date at the top`) +
+ ["Question 1 · The move", () =>
+   say(LEAD().q1) + wait(`Let them answer`) +
    say(`Well hey, congrats! Hopefully the move goes smooth. Where are you guys moving from?`) + wait(`Let them talk`) +
    say(`What made you guys pick this house?`) + wait(`Let them talk`) +
-   say(`Any pets gonna be running around the new place?`) + wait(`Type pets / kids at the top`) +
-   tip(`This is the "vacation." Get them picturing life in the new house. Be curious, laugh, react. The more <b>they</b> talk, the more they trust you.`) +
+   say(`Any pets gonna be running around the new place?`) +
+   tip(`Get them picturing life in the new house. Be curious, laugh, react. The more <b>they</b> talk, the more they trust you.`) +
    chips([["notyet","Already closed"],["equip","House already has equipment"]])],
 
- ["past", "Old place", "Question 2", () =>
+ ["Question 2 · Old place", () =>
    say(`Did you have security at your old place?`) +
    ifs(`If yes`, `Nice. What'd you like about it? Anything that drove you crazy?`) +
    ifs(`If no`, `What kept you from getting it? Was there ever a moment you wished you had it?`, `No worries. I'll make everything super simple for you.`) +
-   tip(`Whatever they hated about the old system, or the moment they wished they had one, is what this system fixes. Use it in the build.`) +
+   tip(`What they hated about the old system, or the moment they wished they had one, is what you fix in the pitch.`) +
    chips([["adt","Already have ADT"],["something","Already have something"],["cameras","Have cameras"],["diy","Ring / SimpliSafe / Vivint"]])],
 
- ["label", "Label", "Question 3", () =>
+ ["Question 3 · What matters", () =>
    say(`Is there anything specific you've seen out there that you want to make sure you have on your system? Cameras, a smart lock, seeing who's at the door, anything like that?`) +
-   wait(`Type it under "What matters" at the top`) +
-   say(`So if I'm hearing you right, you want {matters}, so you've got peace of mind when you're not home. Did I get that right?`) +
-   tip(`Wait for "yeah, exactly." Once they agree with your summary, they've told themselves why they need it.`) +
-   chips([["gated","Nice / gated neighborhood"],["guns","Guns / dogs"],["secluded","Secluded area"],["safe","It's a safe area"]])],
-
- ["build", "Build", "Sell the vacation", () =>
-   say(`Sounds good, {name}. Thanks to {inspector}, we're going to be covering your base package, plus an additional voucher towards the system. Let me show you what that looks like, and stop me if you have questions.`) +
-   say(`The first thing I'll do is cover every outside door with a sensor. How many exterior doors are on the property?`) +
-   wait(`Type # of doors at the top`) +
-   say(`Perfect, I'll cover all {doors} of those.`) +
-   say(`Next, I'm including an interior motion sensor to protect the inside of the home. So even if someone gets past a door, we still catch them.`) + wait(`Pause`) +
-   say(`You'll also get a touchscreen panel mounted on the wall. That's where you control the whole system. It's got a battery backup built in, so if the power goes out, it keeps running for two days.`) + wait(`Pause`) +
-   say(`And you'll get the app, so you can arm and disarm from anywhere in the world. So picture this: you're at work, your phone buzzes, the back door just opened. You tap it, you know exactly what's going on, and ADT is already on it.`) + wait(`Pause`) +
-   say(`And obviously, you get the ADT yard sign and window stickers. That's the natural deterrent. Honestly, it's the first thing that makes someone skip your house.`) + wait(`Pause`) +
-   say(`Now, based on what you told me, {matters}, here's the plan I'd put you on:`) +
-   `<div class="picks">${Object.entries(PLANS).map(([k,p]) =>
-      `<button class="pick ${F.pkg===k?"on":""}" data-pkg="${k}"><span><b>${p.plan}</b><small>${p.what}</small></span><em>${p.price}</em></button>`).join("")}</div>` +
-   ifs(`If "which one do you recommend?"`, `If you want a lock or thermostat on your phone, Smart. If you want eyes on the house, Complete. If you just want it protected and monitored, Secure. Which one sounds like you guys?`) +
-   tip(`<b>Tap their plan.</b> The recap and price fill in from it. You recommend, they confirm. Don't read them a menu.`)],
-
- ["recap", "Recap", "Value stack", () =>
-   say(`So just to recap, {name}. We're giving you sensors on all {doors} exterior doors, a motion sensor, a touchscreen panel, and the ADT app. That's {equip} worth of equipment, and it's all at no cost to you.`) + wait(`Pause`) +
-   say(`Then on top of that, you get a {voucher} voucher to use towards additional equipment. Your technician will go over the best options to protect your home with you on install day.`) +
-   say(`So all in, that's {total} in equipment {inspector} set up for you.`) + wait(`Pause. Let it land`) +
-   say(`And a couple other things you're eligible for. You'll get a 5 to 15% discount on your homeowners insurance, and I'll send that over to them for you. And you've got a lifetime warranty on all your equipment. Nothing lasts forever, but you won't have to worry about any repair or replacement costs at the home.`) +
-   tip(`Voucher rule for {plan}: {rule} Anything over the voucher, the customer pays the difference.`)],
-
- ["price", "Price", "Monthly + activation", () =>
-   say(`For your monthly monitoring rate, that covers 24/7 professional monitoring, your access through the app{video}. That's going to come out to just {price} a month, and it's a guaranteed rate for 36 months, so it'll never go up on you.`) + wait(`Pause`) +
-   say(`And really the final thing for you: with all ADT systems, there's a {act} activation to start your service. That's due a few days before your appointment.`) + wait(`Pause`) +
-   say(`Do you have any questions about anything I went over?`) +
-   ifs(`If they'd rather have cash back`, `No problem. Instead of the voucher, you can take a {rebate} rebate. It's one or the other, can't do both.`) +
-   tip(`Answer questions short. Then go straight to booking. Don't re-pitch.`) +
-   chips([["expensive","Too expensive"],["contract","What's the contract?"],["shop","Shopping around"],["email","Email me the quote"]])],
-
- ["book", "Book", "Close", () =>
-   say(`Perfect! I know you're closing on {closing}, and it looks like I can make something work for you {install}, the day after, so the house is covered the first night you sleep there. I've got 8 to 10, or 12 to 2. Which works better?`) +
-   `<div class="picks row">${["8–10 AM","12–2 PM"].map(w => `<button class="pick ${F.win===w?"on":""}" data-win="${w}">${w}</button>`).join("")}</div>` +
-   tip(`Two choices, then <b>go silent</b>. Whoever talks first loses. Installs are Monday to Saturday.`) +
-   chips([["spouse","Need to talk to spouse"],["think","Need to think about it"],["expensive","Too expensive"],["shop","Want to shop around"]])],
-
- ["verify", "Verify", "Info", () =>
-   say(`Perfect. I'm just going to verify some information with you real quick, and you're all set.`) +
-   check("v1", `I have your legal first and last name as ___. Is that correct?`) +
-   check("v2", `And what was the new address?`, `Confirm {street}`) +
-   check("v3", `Is the number we're speaking on the best one to reach you?`) +
-   check("v4", `And what's a good email address for you?`) +
-   check("v5", `Next I'll need a good emergency contact. Whenever the alarm goes off, we call you first. If you don't answer, we call this person next. Who would you like that to be?`, `Must be 18+`) +
-   check("v6", `I'll also get a safe word from you. Whenever we call after an alarm, that's the first thing we'll ask, so we know we're talking to you and not an intruder. It can be a 4-digit PIN or a word up to 10 characters.`, `Can't be "pineapple" or 1234`) +
-   check("v7", `Kind of a silly one: I do have to verify you're over 18 for the installation. Can I get your date of birth?`) +
-   check("v8", `A few days before your appointment, we'll reach out to process your {act} activation. I just need a good form of billing from you today. I can take any card or bank account, whatever's easiest.`, `Card number + expiration only. No security code.`) +
-   check("v9", `We do run a soft assessment on your credit. All I need for that is the last 4 of your social.`, `Equifax`) +
-   check("v10", `Final thing: to verify there's no outstanding balance with ADT, I need a previous address, or the one you're at now. Address, city, state and zip.`) +
-   tip(`Don't type card numbers, SSN or date of birth into this app. It's a checklist only.`)],
-
- ["wrap", "Wrap", "Reinforce", () =>
-   say(`Well, it looks like I've got everything I need. I'm getting your appointment reserved for {install} between {window}.`) +
-   say(`Once you're on the schedule, you'll get a couple of emails from us. The first one confirms the date and time of the install. The next one is a DocuSign. That just helps with our scheduling. You'll sign everything official with the technician at the install.`) +
-   say(`5 days before your install, you'll start getting a text. That's to process your activation and get final confirmation for your appointment.`) +
-   say(`And {name}, honestly, great decision. Most people wait until something happens. You'll be covered the first night you're in the new house.`) + wait(`Reinforce. Let them feel good about it`) +
-   say(`Last thing: do you already have WiFi scheduled for the new home? I've got a contact in my office who can get you set up and go over your providers in the area. It's a free service. I can transfer you over now. Is that okay?`) +
-   say(`Awesome. Have a great day, and congrats again on the house!`) +
-   tip(`<b>Transfer every booked call to WiFi</b> ($20 bonus). Then tap "New call (clear)" at the top.`)]
+   wait(`Listen. Then say it back`) +
+   say(`So if I'm hearing you right, you want [what they said], so you've got peace of mind when you're not home. Did I get that right?`) +
+   tip(`Wait for "yeah, exactly." Once they agree, they've told themselves why they need it.`) +
+   chips([["gated","Nice / gated neighborhood"],["guns","Guns / dogs"],["secluded","Secluded area"],["safe","It's a safe area"],["price","How much is it?"]]) +
+   `<div class="done-box"><b>✓ Intro done</b>Go into your pitch.</div>`]
 ];
 
 /* =========================================================
-   OBJECTIONS — your sheets + handwritten notes, Hormozi-style
-   [category, id, title, search words, body]
+   OBJECTIONS — [category, id, title, search words, body]
    ========================================================= */
-const OBJ = [
+const OBJ = () => [
  ["Opening", "info", "How did you get my information?", "who is this how got info where number calling",
-   ifs(`Inspector lead`, `I work directly with {inspector} with {company}. I call their buyers after the inspection about getting the home protected. Was that going to be a priority once things slow down?`) +
-   ifs(`Change-of-address lead`, `I work with new homeowners in your area, and I got a notification about your change of address. Was protecting the home a priority for you there?`) +
-   ifs(`Previously an ADT home`, `I saw you recently listed this property, and it was previously covered by ADT. So I wanted to make sure you're covered at the new place.`) +
+   LEAD().info +
    tip(`Answer fast, calm, no apology. Then ask a question back. Whoever asks the questions runs the call.`)],
 
  ["Opening", "notint", "No, we're not interested", "not interested no thanks",
    say(`Totally fair. Are you just waiting until you close on the home?`) + wait(`Wait for their answer`) +
-   ifs(`If "yeah, waiting to close"`, `Makes sense. That's actually why I'm calling now. Your home inspector is covering your equipment, over a thousand dollars of it. I'd love to at least put it on the table for you, so you have it. Do you have a few minutes?`) +
+   ifs(`If "yeah, waiting to close"`, `Makes sense. That's actually why I'm calling now. The equipment is covered, well over a thousand dollars of it, and I'd love to at least put it on the table for you so you have it. Do you have a few minutes?`) +
    ifs(`If a second no`, `Got it. So you're not planning on doing anything at all to protect the home?`, true) +
    `<div class="silent">Stop. Stay silent.</div>` +
    ifs(`If hard no`, `No worries at all. Congrats on the new house, {name}.`, true)],
@@ -347,9 +270,9 @@ const OBJ = [
    say(`Yeah, absolutely. I'll make you one of my later calls. Would you be free by 4 or 5 today?`) +
    tip(`Give two times. Put it in your calendar while they're still on the line. "Sometime" is not a callback.`)],
 
- ["Opening", "email", "Super busy, can you send me an email?", "email send quote info text price in writing super busy",
-   say(`I'd love to, but here's the thing. This isn't a price off a website. It's a promotional offer {inspector} set up specifically for your house, so it's not something we advertise to everyone.`) +
-   say(`If I email it, it's a number with no context. It's built around your doors, what you want covered, and the voucher you get. Give me two minutes and I'll walk you through exactly what {inspector} lined up for you. If it's not for you, you tell me no. Fair?`) +
+ ["Opening", "email", "Super busy, can you just send me an email?", "email send quote info text price in writing super busy",
+   say(`I'd love to, but here's the thing. This isn't a price off a website. It's a promotional offer set up specifically for your house, so it's not something we advertise to everyone.`) +
+   say(`If I email it, it's just a number with no context. It's built around your doors, what you want covered, and the voucher you get. Give me two minutes and I'll walk you through exactly what's lined up for you. If it's not for you, you tell me no. Fair?`) +
    ifs(`If "fair"`, `Perfect. When do you close?`) +
    ifs(`If "just send it"`, `No problem. So I put the right stuff in it: is it the price you want to see, the equipment, or how the voucher works?`, `Got it. And if that looks good to you, is this something you'd want for the house?`, `Here's what I'll do. I'll send it over, and let's grab 5 minutes tomorrow to go over it together. Morning or afternoon?`) +
    tip(`Never send it without a callback booked. An email with no next step is a no.`)],
@@ -369,7 +292,7 @@ const OBJ = [
 
  ["Already have something", "something", "We already have something", "already have something another company system brinks",
    say(`I love to hear that. It shows you value security. Is it already installed and activated for you at {street}?`) +
-   ifs(`If no / it's at the old place`, `Got it. A lot of our customers switched to ADT because they wanted faster response times, better control from their phone, and a system that works with their smart home tech. And {inspector} is covering your equipment for the new place. Do you have a few minutes so I can put that on the table for you?`)],
+   ifs(`If no / it's at the old place`, `Got it. A lot of our customers switched to ADT because they wanted faster response times, better control from their phone, and a system that works with their smart home tech. And the equipment for the new place is covered. Do you have a few minutes so I can put that on the table for you?`)],
 
  ["Already have something", "adt", "We already have ADT", "already have adt transfer",
    say(`Perfect, then you already know how it works. Is it already installed and activated for you at {street}?`) +
@@ -406,168 +329,82 @@ const OBJ = [
  ["Don't need it", "safe", "It's a safe area", "safe area neighborhood never had break in crime",
    say(`Love that. Most of the people I set up are in safe areas. It's not really about the neighborhood, it's about the house being covered when you're not there. And you get fire and carbon monoxide monitoring too, which has nothing to do with the neighborhood.`)],
 
- ["Price & closing", "price", "How much is it?", "how much price cost monthly",
-   ifs(`Before the build`, `I'm happy to walk through what your home inspector lined up for you! When do you close?`) +
-   ifs(`After the build`, `It's between $55.99 and $69.99 a month depending on the plan, locked for 36 months. Based on what you told me, here's the one I'd put you on.`) +
-   tip(`Before the build, go back to the questions. Price without value always sounds expensive.`)],
+ ["Price & decision", "price", "How much is it?", "how much price cost monthly",
+   ifs(`Before the pitch`, `I'm happy to walk through what's lined up for you! When do you close?`) +
+   ifs(`After the pitch`, `It's between $55.99 and $69.99 a month depending on the plan, locked for 36 months. Based on what you told me, here's the one I'd put you on.`) +
+   tip(`Before the pitch, go back to the questions. Price without value always sounds expensive.`)],
 
- ["Price & closing", "expensive", "That's too expensive", "too expensive afford money budget cheaper",
+ ["Price & decision", "expensive", "That's too expensive", "too expensive afford money budget cheaper",
    say(`Totally fair. Too expensive compared to what?`) + wait(`Let them answer`) +
    say(`Let me ask you this: if money weren't a thing, is this something you'd want for the house?`) +
    ifs(`If yes`, `Okay, so we just need to make the numbers work. Is it the monthly, or the activation?`) +
    ifs(`Monthly`, `Then let's put you on Secure. It's $55.99, and you still get every door, the motion, the panel, the app and 24/7 monitoring. That's less than $2 a day to protect the biggest thing you own.`) +
-   ifs(`Activation`, `Got it. Keep in mind {equip} of equipment is covered. The activation is the only thing up front. Does that change it?`)],
+   ifs(`Activation`, `Got it. Keep in mind all the equipment is covered. The activation is the only thing up front. Does that change it?`)],
 
- ["Price & closing", "contract", "What's the contract? What if I cancel?", "contract cancel cancellation term commitment move",
+ ["Price & decision", "contract", "What's the contract? What if I cancel?", "contract cancel cancellation term commitment move",
    say(`Great question. It's 36 months, and it does not auto-renew. That's also what locks your rate, so it never goes up. If you ever moved, ADT is transferable, so it goes with you.`) +
    tip(`If they ask directly: canceling early is 75% of the remaining monthly payments. Say it straight.`)],
 
- ["Price & closing", "shop", "I want to shop around", "shop around compare other quotes competitors",
+ ["Price & decision", "shop", "I want to shop around", "shop around compare other quotes competitors",
    say(`Smart, you should. What are you going to compare: the price, the equipment, or the monitoring?`) + wait(`Let them answer`) +
-   say(`Here's what I'd do. Let's get the install on the calendar so your spot and the voucher from {inspector} are held. Compare all you want. If someone beats it, just call me and we cancel the appointment, no hard feelings. Fair?`) +
-   tip(`The Cheat Sheet tab has the ADT vs Ring / SimpliSafe / Vivint comparison.`)],
+   say(`Here's what I'd do. Let's get the install on the calendar so your spot and your voucher are held. Compare all you want. If someone beats it, just call me and we cancel the appointment, no hard feelings. Fair?`)],
 
- ["Price & closing", "spouse", "I need to talk to my spouse", "spouse wife husband partner talk",
+ ["Price & decision", "spouse", "I need to talk to my spouse", "spouse wife husband partner talk",
    say(`Love that you two decide together. Let me ask: if {spouse} were here right now, what do you think they'd say?`) + wait(`Let them answer`) +
    say(`And what questions do you think they'd have?`) +
    ifs(`If "they'd be good with it"`, `So if {spouse} is good with it, you're good with it? Then let's grab them for two minutes so you don't have to play telephone. Are they around?`) +
    ifs(`If not around`, `No problem. When are you both home? I'll call you together so nobody has to re-explain anything.`)],
 
- ["Price & closing", "think", "I need to think about it", "think about it think over not sure",
+ ["Price & decision", "think", "I need to think about it", "think about it think over not sure",
    say(`Totally fair. Can I ask, was there something I didn't explain well?`) + wait(`Let them answer`) +
    say(`Usually when someone wants to think about it, it's one of three things: the price, the timing, or whether they really need it. Which one is it for you?`) +
    ifs(`The price`, `Is it the monthly, or the activation? Because the equipment itself is covered.`) +
-   ifs(`The timing`, `Makes sense, you've got a lot going on. That's exactly why we set it up for the day after you close, so it's one less thing. {install}: 8 to 10, or 12 to 2?`) +
+   ifs(`The timing`, `Makes sense, you've got a lot going on. That's exactly why we set it up for the day after you close, so it's one less thing. Morning or afternoon work better?`) +
    ifs(`The need`, `Fair. Let me ask you: if someone tried the back door your first week in, would you want to find out from your phone, or when you get home?`)]
 ];
-
-/* =========================================================
-   VOICEMAIL / TEXT
-   ========================================================= */
-const VM = [
-  ["Voicemail 1 (first no-answer)", `Hey {name}, it's Drew with Secure 24, an authorized ADT dealer. I'm the security contact for {inspector} with {company}, who did your inspection on {street}. They set something up for you for the new house, and I want to make sure you get it before you move in. Give me a call back at this number.`],
-  ["Text (right after Voicemail 1)", `Hey {name}, it's Drew with Secure 24 (ADT). I'm the security contact for {inspector} with {company}. They set aside a voucher for you for the new place on {street}. Want me to hold it for you?`],
-  ["Voicemail 2 (last attempt)", `Hey {name}, Drew again with Secure 24. I'm closing out your file from {inspector}, and before I do, I wanted to see if you want me to keep that voucher held for you. Call or text me back at this number.`]
-];
-
-/* =========================================================
-   CHEAT SHEET
-   ========================================================= */
-const INFO = `
-<h2>Packages</h2>
-<div class="step"><table class="tbl">
-  <tr><th></th><th>Monthly</th><th>Activation</th><th>Voucher</th><th>or Rebate</th></tr>
-  <tr><td>Secure</td><td>$55.99</td><td>$99</td><td>$250</td><td>$100</td></tr>
-  <tr><td>Smart</td><td>$63.99</td><td>$99</td><td>$500</td><td>$100</td></tr>
-  <tr><td>Complete</td><td>$69.99</td><td>$199</td><td>$1,000</td><td>$200</td></tr>
-</table>
-<ul class="notes" style="margin-top:12px">
-  <li>Every package: all doors + 1 motion + touchscreen + ADT app. 36-month guaranteed rate.</li>
-  <li><b>Secure voucher:</b> can't be used on video devices.</li>
-  <li><b>Smart voucher:</b> must go towards at least one automation device. No video.</li>
-  <li><b>Complete voucher:</b> must include 1 video device. Max 2 cameras.</li>
-  <li><b>Voucher or rebate, never both.</b> Rebate = no voucher. Complete rebate only gets 1 camera.</li>
-  <li>If added equipment goes over the voucher, the customer pays the difference.</li>
-  <li>Video monitoring is only in Complete.</li>
-</ul></div>
-
-<h2>Equipment retail (for the value stack)</h2>
-<div class="step"><table class="tbl">
-  <tr><th colspan="2">Sensors &amp; panel — Secure can use these</th></tr>
-  <tr><td>Door / window sensor</td><td class="r">$159</td></tr>
-  <tr><td>Key fob</td><td class="r">$159</td></tr>
-  <tr><td>Overhead garage door sensor</td><td class="r">$189</td></tr>
-  <tr><td>Shock sensor</td><td class="r">$189</td></tr>
-  <tr><td>Motion</td><td class="r">$249</td></tr>
-  <tr><td>Glass break</td><td class="r">$249</td></tr>
-  <tr><td>CO sensor</td><td class="r">$269</td></tr>
-  <tr><td>Smoke sensor</td><td class="r">$269</td></tr>
-  <tr><td>Low temp sensor</td><td class="r">$189</td></tr>
-  <tr><td>Flood detector</td><td class="r">$189</td></tr>
-  <tr><td>Smoke / CO combo</td><td class="r">$329</td></tr>
-  <tr><td>Add-on touchscreen</td><td class="r">$349</td></tr>
-  <tr><td>Add-on basic keypad</td><td class="r">$284</td></tr>
-  <tr><td>7-inch upgrade</td><td class="r">$139</td></tr>
-  <tr><td>Translator</td><td class="r">$269</td></tr>
-  <tr><th colspan="2">Video — Complete</th></tr>
-  <tr><td>Google indoor cam</td><td class="r">$279</td></tr>
-  <tr><td>Outdoor cam</td><td class="r">$399</td></tr>
-  <tr><td>Doorbell cam</td><td class="r">$349</td></tr>
-  <tr><th colspan="2">Automation — Smart</th></tr>
-  <tr><td>Smart plug</td><td class="r">$189</td></tr>
-  <tr><td>Google Nest thermostat</td><td class="r">$329</td></tr>
-  <tr><td>Garage control</td><td class="r">$349</td></tr>
-  <tr><td>Kwikset smart lock</td><td class="r">$349</td></tr>
-  <tr><td>Google Hub Max 10"</td><td class="r">$349</td></tr>
-  <tr><td>Google Hub 7"</td><td class="r">$279</td></tr>
-</table>
-<ul class="notes" style="margin-top:12px">
-  <li>Touchscreen comes with every package.</li>
-  <li>Don't replace existing smoke / CO sensors.</li>
-  <li>Low temp and flood sensors are mainly for second homes.</li>
-  <li>Outdoor cameras need WiFi in range (about 150 ft).</li>
-</ul></div>
-
-<h2>ADT vs competitors</h2>
-<div class="step scroll"><table class="tbl">
-  <tr><th></th><th>Contract</th><th>Install &amp; warranty</th><th>Connection</th><th>Free equip.</th><th>Stations</th><th>Cancel</th><th>Startup</th><th>Monthly</th></tr>
-  <tr><td>ADT</td><td>36 mo, no auto-renew</td><td>Pro install, lifetime warranty</td><td>Cellular, 21-sec avg response</td><td>Yes</td><td>12</td><td>75% of remaining</td><td>$99–$199</td><td>$55.99–$69.99</td></tr>
-  <tr><td>ADT Blue</td><td>None</td><td>Optional, limited warranty</td><td>WiFi, for renters</td><td>No</td><td>12</td><td>N/A</td><td>Equipment + optional install</td><td>$30–$45</td></tr>
-  <tr><td>Vivint</td><td>60 mo, auto-renew</td><td>Yes, 90-day warranty</td><td>Cellular</td><td>No, bought or financed</td><td>2</td><td>100% equip. + 50% remaining</td><td>$99+</td><td>$30–$70 + equip.</td></tr>
-  <tr><td>SimpliSafe</td><td>None</td><td>Optional, no warranty</td><td>WiFi; response guaranteed only with video evidence</td><td>No</td><td>Third party</td><td>N/A</td><td>Equipment + optional install</td><td>$30–$80</td></tr>
-  <tr><td>Ring</td><td>None</td><td>Optional, no warranty</td><td>Self = WiFi, Pro = cellular</td><td>No</td><td>1</td><td>N/A</td><td>Equipment + optional install</td><td>Self $10–$20, Pro $100</td></tr>
-</table></div>
-
-<h2>Booking &amp; verify</h2>
-<div class="step"><ul class="notes">
-  <li>Install windows: <b>8–10 AM</b> or <b>12–2 PM</b>, Monday to Saturday. Book the day after closing.</li>
-  <li>Emergency contact must be 18+.</li>
-  <li>Safe word: 4-digit PIN or a word up to 10 characters. Not "pineapple" or 1234.</li>
-  <li>Billing: card number + expiration. No security code.</li>
-  <li>Soft credit check (Equifax): last 4 of SSN.</li>
-  <li>Customer gets 2 emails: appointment confirmation + DocuSign.</li>
-  <li>WiFi transfer on every booked call ($20 bonus).</li>
-</ul></div>`;
 
 /* =========================================================
    Render
    ========================================================= */
 const $ = id => document.getElementById(id);
+const openSet = new Set();
+
 function renderScript(){
-  $("v-script").innerHTML = STEPS.map(([id, pill, sub, body], i) =>
-    `<div class="step" id="st-${id}"><h3><i>${i+1}</i>${pill} <em>· ${sub}</em></h3>${fill(body())}` +
-    (i < STEPS.length-1 ? `<button class="next" data-next="${i+1}">Next: ${STEPS[i+1][1]} →</button>` : "") + `</div>`).join("");
+  const leads = `<div class="leads">${ORDER.map(k => `<button class="lead ${F.lead===k?"on":""}" data-lead="${k}"><b>${LEADS[k].name}</b><small>${LEADS[k].note}</small></button>`).join("")}</div>`;
+  $("v-script").innerHTML = leads + STEPS().map(([title, body], i) =>
+    `<div class="step"><h3><i>${i+1}</i>${title}</h3>${fill(body())}</div>`).join("");
 }
-function renderJump(){ $("jump").innerHTML = STEPS.map(([id, pill], i) => `<button data-go="${id}">${i+1}. ${pill}</button>`).join(""); }
 function renderObj(){
   const q = $("q").value.trim().toLowerCase();
   let h = "", last = "";
-  OBJ.forEach(([cat, id, title, words, body]) => {
+  OBJ().forEach(([cat, id, title, words, body]) => {
     if(q && !(title+" "+words+" "+cat).toLowerCase().includes(q)) return;
     if(cat !== last){ h += `<div class="cat">${cat}</div>`; last = cat; }
-    h += `<div class="obj" id="o-${id}"><h4>${title}</h4>${fill(body)}</div>`;
+    h += `<details id="o-${id}" data-id="${id}" ${openSet.has(id) || q ? "open" : ""}><summary>${title}</summary><div class="body">${fill(body)}</div></details>`;
   });
   $("objList").innerHTML = h || `<div class="empty">No match. Try a shorter word.</div>`;
+  document.querySelectorAll("#objList details").forEach(d => d.addEventListener("toggle", () => {
+    d.open ? openSet.add(d.dataset.id) : openSet.delete(d.dataset.id);
+  }));
 }
-function renderVM(){
-  $("v-vm").innerHTML = VM.map(([t, body], i) =>
-    `<div class="step"><h3>${t}</h3><p class="say sm">“${fill(body)}”</p><button class="copy" data-copy="${i}">Copy</button></div>`).join("");
+function updateWho(){
+  $("whoName").textContent = F.name ? F.name + (F.spouse ? " & " + F.spouse : "") : "Tap to fill in the lead";
+  const sub = [LEAD().name + " lead", F.inspector && "Insp: "+F.inspector, F.street].filter(Boolean).join(" · ");
+  $("whoSub").textContent = sub;
 }
-function renderAll(){ renderScript(); renderObj(); renderVM(); updateWho(); }
+function renderAll(){ renderScript(); renderObj(); updateWho(); }
 
 /* ---------- Tabs ---------- */
-let tab = "script", scrollPos = {script:0, obj:0, info:0, vm:0}, cameFromScript = false;
+let tab = "script", scrollPos = {script:0, obj:0}, cameFromScript = false;
 function showTab(t){
   scrollPos[tab] = window.scrollY; tab = t;
-  document.body.className = "t-" + t;
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-"+t));
   $("backFab").classList.toggle("on", t === "obj" && cameFromScript);
   setHeaderHeight(); window.scrollTo(0, scrollPos[t]);
 }
-function goStep(id){ const el = $("st-"+id); if(el) el.scrollIntoView({block:"start", behavior:"smooth"}); }
 function jumpToObjection(id){
-  $("q").value = ""; renderObj();
+  $("q").value = ""; openSet.clear(); openSet.add(id); renderObj();
   cameFromScript = true; scrollPos.script = window.scrollY;
   showTab("obj");
   const el = $("o-"+id);
@@ -575,25 +412,8 @@ function jumpToObjection(id){
 }
 function setHeaderHeight(){ document.documentElement.style.setProperty("--hh", $("hdr").offsetHeight + "px"); }
 
-/* highlight the step you're on in the jump bar */
-let ticking = false;
-window.addEventListener("scroll", () => { if(ticking || tab !== "script") return; ticking = true;
-  requestAnimationFrame(() => { ticking = false;
-    const top = $("hdr").offsetHeight + 20; let cur = STEPS[0][0];
-    STEPS.forEach(([id]) => { const el = $("st-"+id); if(el && el.getBoundingClientRect().top <= top) cur = id; });
-    document.querySelectorAll("#jump button").forEach(b => { const on = b.dataset.go === cur; b.classList.toggle("on", on);
-      if(on) b.scrollIntoView({inline:"center", block:"nearest"}); });
-  });
-}, {passive:true});
-
 /* ---------- Lead fields ---------- */
-function updateWho(){
-  $("whoName").textContent = F.name ? F.name + (F.spouse ? " & " + F.spouse : "") : "Tap to fill in the lead";
-  const sub = [F.inspector && "Insp: "+F.inspector, F.street, F.closing && "Close: "+F.closing, F.doors && F.doors+" doors", PLANS[F.pkg] && PLANS[F.pkg].plan].filter(Boolean).join(" · ");
-  $("whoSub").textContent = sub || "Name · Inspector · Street · Closing";
-}
 function setField(k, v){ F[k] = v; if(store){ v ? store.setItem("f_"+k, v) : store.removeItem("f_"+k); } }
-function saveChk(){ if(store) store.setItem("chk", JSON.stringify(CHK)); }
 function toggleFields(open){
   const o = open ?? !$("fields").classList.contains("open");
   $("fields").classList.toggle("open", o);
@@ -607,40 +427,26 @@ document.querySelectorAll("[data-f]").forEach(inp => {
 $("whoBtn").onclick = () => toggleFields();
 $("doneBtn").onclick = () => toggleFields(false);
 $("clearBtn").onclick = () => {
-  if(!confirm("Clear everything and start a new call?")) return;
-  KEYS.forEach(k => setField(k, "")); CHK = {}; saveChk();
+  if(!confirm("Clear the names and start a new call?")) return;
+  ["name","spouse","inspector","company","street"].forEach(k => setField(k, ""));
   document.querySelectorAll("[data-f]").forEach(i => i.value = "");
-  cameFromScript = false; scrollPos = {script:0, obj:0, info:0, vm:0};
+  openSet.clear(); cameFromScript = false; scrollPos = {script:0, obj:0};
   renderAll(); showTab("script"); window.scrollTo(0,0);
 };
 
-/* ---------- Copy ---------- */
-function copy(text){
-  const done = () => { const t = $("toast"); t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1200); };
-  const fallback = () => { const a = document.createElement("textarea"); a.value = text; document.body.appendChild(a); a.select();
-    try{ document.execCommand("copy"); done(); }catch(e){} a.remove(); };
-  if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
-}
-
 /* ---------- Events ---------- */
 document.addEventListener("click", e => {
-  const el = s => e.target.closest(s);
-  let t;
+  const el = s => e.target.closest(s); let t;
   if(t = el("nav [data-tab]")){ if(t.dataset.tab !== "obj") cameFromScript = false; return showTab(t.dataset.tab); }
-  if(t = el("[data-go]"))   return goStep(t.dataset.go);
-  if(t = el("[data-next]")) return goStep(STEPS[+t.dataset.next][0]);
+  if(t = el("[data-lead]")){ setField("lead", t.dataset.lead); return renderAll(); }
   if(t = el("[data-obj]"))  return jumpToObjection(t.dataset.obj);
-  if(t = el("[data-pkg]")){ setField("pkg", F.pkg === t.dataset.pkg ? "" : t.dataset.pkg); return renderAll(); }
-  if(t = el("[data-win]")){ setField("win", F.win === t.dataset.win ? "" : t.dataset.win); return renderAll(); }
-  if(t = el("[data-chk]")){ CHK[t.dataset.chk] = !CHK[t.dataset.chk]; saveChk(); return renderScript(); }
-  if(t = el("[data-copy]")) return copy(plain(VM[+t.dataset.copy][1]));
 });
 $("backFab").onclick = () => { cameFromScript = false; showTab("script"); };
 $("q").addEventListener("input", () => { renderObj(); window.scrollTo(0, 0); });
+$("collapse").onclick = () => { $("q").value = ""; openSet.clear(); renderObj(); window.scrollTo(0,0); };
 window.addEventListener("resize", setHeaderHeight);
 
-$("v-info").innerHTML = INFO;
-renderJump(); renderAll(); setHeaderHeight();
+renderAll(); setHeaderHeight();
 </script>
 </body>
 </html>
