@@ -166,7 +166,7 @@ const chips = list => `<div class="chips"><span class="lbl">If they say</span>${
 const STEPS = [
  ["Opener", () =>
    say(`Hey, is this {name}?`) + wait(`Wait for yes`) +
-   say(`Hey {name}, it's Drew with Secure 24. We're an authorized ADT dealer, and this call is recorded. {inspector} did the inspection on your new place on {street} and asked me to reach out. First off, congrats! How's the move going?`) +
+   say(`Hey {name}, it's Drew with Secure 24. We're an authorized ADT dealer. {inspector} did the inspection on your new place on {street} and asked me to reach out. First off, congrats! How's the move going?`) +
    tip(`Let them talk. Laugh, react, be a human. Calm and slow beats fast and eager.`) +
    chips([["info","Who is this?"],["notint","Not interested"],["busy","I'm busy"],["email","Send me an email"],["nothome","Not the homeowner"],["dnc","Take me off your list"]])],
 
