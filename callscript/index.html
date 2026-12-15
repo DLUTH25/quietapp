@@ -219,13 +219,9 @@ const LEADS = {
     name:"Spectora", note:"Never say “Spectora”", fields:[], when:"When do you close?",
     opener:
       say(`Hey, is this {name}?`) + wait(`Wait for yes`) +
-      say(`Hey {name}, my name's Drew. I'm a security contact at Secure 24, an authorized ADT dealer. I saw you recently got the new house inspected. Congrats on the new place!`) +
-      wait(`Let them react`) +
-      say(`So how'd the inspection go?`) +
-      wait(`Let them talk. Be curious`) +
-      ifs(`If it went well`, `Love that. Always a relief when it comes back clean.`) +
-      ifs(`If it found some stuff`, `Hey, that's what inspections are for. Way better to find it now than after you move in.`) +
-      say(`Reason I'm calling: I help new buyers get the house protected before move-in. What were your plans for home security at the new place?`),
+      say(`Hey {name}, my name's Drew. I'm a security contact at Secure 24, an authorized ADT dealer. I saw you recently got the new house inspected. Congrats! How'd the inspection go?`) +
+      wait(`Let them talk`) +
+      say(`Good to hear. Reason I'm calling: I help new buyers get the house protected before move-in. What were your plans for home security at the new place?`),
     info:
       say(`We work with home inspection companies in the area. When a house gets inspected, we're notified so we can reach out to the buyer before move-in. Was protecting the home going to be a priority once things slow down?`) +
       tip(`<b>Never mention Spectora.</b> The customer doesn't know who they are.`)
